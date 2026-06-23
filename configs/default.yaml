@@ -1,0 +1,127 @@
+# FinMemAgent V3 Configuration — Simplified 7-Step Pipeline
+# AFAC2026 赛题四 — 金融长文本Agent 动态记忆压缩与高效问答挑战
+
+model:
+  name: "qwen3.6-plus"          # Default model (standard reasoning)
+  fast_name: "qwen3.6-flash"    # Fast model for reranking/scoring
+  temperature: 0.0
+  max_tokens: 4096
+  max_retries: 3                # Increased from 2
+  timeout: 180                  # Increased from 120
+  cache_enabled: true
+
+# Multi-model matrix
+model_matrix:
+  fast:
+    name: "qwen3.6-flash"
+    temperature: 0.0
+    max_tokens: 2048
+  standard:
+    name: "qwen3.6-plus"
+    temperature: 0.0
+    max_tokens: 4096
+  reasoning:
+    name: "qwen3.6-plus"
+    temperature: 0.0
+    max_tokens: 4096
+
+  # Simplified stage routing for 7-step pipeline
+  stage_routing:
+    rerank:              "fast"        # Qwen relevance scoring (bulk)
+    doc_summary:         "fast"        # Doc summarization at index time
+    metadata_extract:    "fast"        # Company/product/year extraction
+    html_extract:        "fast"        # HTML content extraction
+    consolidate:         "fast"        # Session knowledge merge
+    option_judge_easy:   "fast"        # Simple single-doc questions
+    option_judge_medium: "standard"    # Moderate questions
+    option_judge_hard:   "reasoning"   # Complex cross-doc reasoning
+
+api:
+  base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  api_key_env: "DASHSCOPE_API_KEY"
+
+preprocessing:
+  chunk_min_chars: 300
+  chunk_max_chars: 2000              # Increased from 1200 for better context
+  use_mineru: false
+  use_docling: false
+  fallback_parser: "pymupdf"
+  use_structure: true
+  parse_html: true
+  parse_txt: true
+  html_use_qwen: true
+  metadata_extraction: true
+  table_extraction: true
+  max_workers: 12                    # Increased from 8
+
+# Concurrency settings
+concurrency:
+  enabled: true
+  max_workers: 8
+  per_question_timeout: 600          # Increased from 300 (two-stage retrieval)
+
+indexing:
+  fts5_tokenizer: "unicode61"
+  bm25_k1: 1.2
+  bm25_b: 0.75
+  max_terms: 24
+
+# Two-stage retrieval
+retrieval:
+  broad_recall_top_k: 30             # BM25 candidates per sub-query
+  rerank_enabled: true               # Always rerank (not conditional)
+  rerank_batch_size: 10              # Chunks per Qwen scoring batch
+  rerank_top_k: 12                   # Final top chunks after rerank
+  rerank_model: "fast"               # Use flash for cost efficiency
+  min_chunks_per_option: 2           # Coverage floor per option
+  max_gap_iterations: 2              # Max gap-filling rounds
+  coverage_threshold: 0.5            # Per-option coverage threshold
+  top_k: 12                          # Backward compat
+  max_chunks_per_option: 3           # Backward compat
+  proximity_expand: 1
+
+# Memory (simplified)
+memory:
+  doc_cache_size: 64                 # Increased from 32
+  chunk_cache_size: 256
+  dedup_threshold: 0.8
+  compression_enabled: false         # Disabled — evidence builder handles this
+  doc_summary_enabled: true
+  consolidation_enabled: true
+  consolidation_interval: 5          # Increased from 3 (fewer API calls)
+  consolidation_max_tokens: 500
+
+# Reasoning (simplified for single-call architecture)
+reasoning:
+  confidence_threshold: 0.65
+  calculator_enabled: true
+  self_consistency: true             # For hard questions only
+  self_consistency_paths: 2
+  option_judge_max_tokens: 4096
+
+# Post-processing (rule-based, no API calls)
+postprocess:
+  format_validation: true
+  consistency_check: true
+  traceability_check: true
+
+# Token budget (adjusted for simplified pipeline)
+budget:
+  total_budget: 5000000
+  difficulty_weights:
+    cross_doc: 0.25
+    has_calculation: 0.20
+    option_length: 0.15
+    has_negative: 0.15
+    domain_complexity: 0.15
+    is_multi_select: 0.05
+    option_count: 0.05
+  thresholds:
+    hard: 0.7
+    medium: 0.4
+
+paths:
+  processed_data: "processed_data"
+  index_store: "index_store"
+  outputs: "outputs"
+  logs: "logs"

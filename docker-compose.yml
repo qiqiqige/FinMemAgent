@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  finmem-agent:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - DASHSCOPE_API_KEY=${DASHSCOPE_API_KEY}
+    volumes:
+      - ./index_store:/app/index_store
+      - ./processed_data:/app/processed_data
+      - ./sessions:/app/sessions
+      - ./uploads:/app/uploads
+      - ./outputs:/app/outputs
+      - ./configs:/app/configs
+    restart: unless-stopped

@@ -1,0 +1,56 @@
+# Domain Playbooks — per-domain reasoning rules and retrieval priorities.
+# AFAC2026 赛题四 五大金融领域差异化策略
+
+financial_reports:
+  retrieval_priority: ["table_cells", "metric_values", "fts"]
+  calculator_enabled: true
+  special_rules:
+    - "同公司跨年比较必须同时引用两个年度报告"
+    - "单位必须统一归一化（元/万元/亿元）"
+    - "同比增长优先使用报告披露数据，缺失时才自行计算"
+    - "现金流量表、利润表、资产负债表数据不可混用"
+    - "区分合并报表与母公司报表数据"
+  prompt_appendix: |
+    财报领域：注意区分合并报表与母公司报表数据，单位统一归一化。
+
+regulatory:
+  retrieval_priority: ["clause_index", "fts", "obligation_terms"]
+  calculator_enabled: false
+  special_rules:
+    - "优先引用更具体、更晚修订、更直接相关的法条"
+    - "必须/无需/不得必须有明确法条支持"
+    - "特别决议=出席2/3以上，普通决议=出席过半数"
+    - "施行日期必须早于题目场景时间"
+    - "法条无规定的一律判为unknown"
+  prompt_appendix: |
+    监管法规领域：严格依据法条原文，不得用法理常识替代。
+
+insurance:
+  retrieval_priority: ["clause_index", "fts", "formula_patterns"]
+  calculator_enabled: true
+  special_rules:
+    - "先判断触发条件是否满足，再计算金额"
+    - "产品间比较要保留每个产品的独立公式和参数"
+    - "区分基本保险金额、现金价值、账户价值、身故保险金"
+  prompt_appendix: |
+    保险领域：先判断触发条件是否满足，再计算金额。区分各类金额概念。
+
+financial_contracts:
+  retrieval_priority: ["entity_index", "table_index", "fts"]
+  calculator_enabled: false
+  special_rules:
+    - "合同条款以原文为准，不用金融常识替代"
+    - "债券简称相近时必须检查发行人和年份"
+    - "票面利率与到期收益率区分"
+  prompt_appendix: |
+    金融合同领域：以合同原文为准，债券简称相近时仔细区分。
+
+research:
+  retrieval_priority: ["entity_index", "metric_values", "fts"]
+  calculator_enabled: true
+  special_rules:
+    - "研报中的预测值（E/预计）与历史值要严格区分"
+    - "多份研报对比时，按公司/行业实体拆分独立检索"
+    - "注意CAGR计算基期和报告期"
+  prompt_appendix: |
+    研报领域：区分预测值与历史值，注意CAGR计算基期。

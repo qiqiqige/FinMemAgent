@@ -1,0 +1,37 @@
+# Data & Indexes (large, generated)
+index_store/
+processed_data/
+outputs/
+logs/
+sessions/
+uploads/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Environment
+.env
+.env.*
+*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jieba cache
+*.cache
+
+# Plan files
+*.md.tmp
