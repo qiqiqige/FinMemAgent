@@ -1,0 +1,227 @@
+{
+  "fc_a_001": {
+    "answer": "ABD",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=AD -> Gold=ABD"
+  },
+  "fc_a_002": {
+    "answer": "ABD",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=AD -> Gold=ABD"
+  },
+  "fc_a_003": {
+    "answer": "A",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=B -> Gold=A"
+  },
+  "fc_a_004": {
+    "answer": "ACD",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=A -> Gold=ACD"
+  },
+  "fc_a_005": {
+    "answer": "ABCD",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=ABD -> Gold=ABCD"
+  },
+  "fc_a_009": {
+    "answer": "ABD",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=BD -> Gold=ABD"
+  },
+  "fc_a_011": {
+    "answer": "ABD",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=A -> Gold=ABD"
+  },
+  "fc_a_014": {
+    "answer": "AB",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=A -> Gold=AB"
+  },
+  "fc_a_017": {
+    "answer": "ABD",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=AD -> Gold=ABD"
+  },
+  "fc_a_018": {
+    "answer": "A",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=B -> Gold=A"
+  },
+  "fc_a_019": {
+    "answer": "A",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=B -> Gold=A"
+  },
+  "fc_a_020": {
+    "answer": "AB",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=ABCD -> Gold=AB"
+  },
+  "fin_a_003": {
+    "answer": "A",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=B -> Gold=A"
+  },
+  "fin_a_004": {
+    "answer": "ABD",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=AB -> Gold=ABD"
+  },
+  "fin_a_008": {
+    "answer": "B",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=A -> Gold=B"
+  },
+  "fin_a_010": {
+    "answer": "A",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=B -> Gold=A"
+  },
+  "fin_a_012": {
+    "answer": "ABD",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=AD -> Gold=ABD"
+  },
+  "fin_a_013": {
+    "answer": "A",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=B -> Gold=A"
+  },
+  "fin_a_018": {
+    "answer": "A",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=B -> Gold=A"
+  },
+  "fin_a_019": {
+    "answer": "AB",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=A -> Gold=AB"
+  },
+  "ins_a_001": {
+    "answer": "B",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=A -> Gold=B"
+  },
+  "ins_a_005": {
+    "answer": "ABCD",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=BC -> Gold=ABCD"
+  },
+  "ins_a_008": {
+    "answer": "ABC",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=AC -> Gold=ABC"
+  },
+  "ins_a_011": {
+    "answer": "ABCD",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=BC -> Gold=ABCD"
+  },
+  "ins_a_014": {
+    "answer": "AB",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=C -> Gold=AB"
+  },
+  "ins_a_019": {
+    "answer": "ABCD",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=ACD -> Gold=ABCD"
+  },
+  "reg_a_001": {
+    "answer": "ACD",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=CD -> Gold=ACD"
+  },
+  "reg_a_002": {
+    "answer": "ABC",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=C -> Gold=ABC"
+  },
+  "reg_a_003": {
+    "answer": "A",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=B -> Gold=A"
+  },
+  "reg_a_004": {
+    "answer": "ABC",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=A -> Gold=ABC"
+  },
+  "reg_a_005": {
+    "answer": "ABC",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=A -> Gold=ABC"
+  },
+  "reg_a_007": {
+    "answer": "ACD",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=AD -> Gold=ACD"
+  },
+  "reg_a_009": {
+    "answer": "ABD",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=AD -> Gold=ABD"
+  },
+  "reg_a_017": {
+    "answer": "ABC",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=AB -> Gold=ABC"
+  },
+  "reg_a_019": {
+    "answer": "ABD",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=BD -> Gold=ABD"
+  },
+  "res_a_001": {
+    "answer": "ABC",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=AC -> Gold=ABC"
+  },
+  "res_a_002": {
+    "answer": "ABC",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=AC -> Gold=ABC"
+  },
+  "res_a_004": {
+    "answer": "AB",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=A -> Gold=AB"
+  },
+  "res_a_011": {
+    "answer": "ABC",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=BC -> Gold=ABC"
+  },
+  "res_a_014": {
+    "answer": "ABC",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=C -> Gold=ABC"
+  },
+  "res_a_016": {
+    "answer": "ACD",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=CD -> Gold=ACD"
+  },
+  "res_a_017": {
+    "answer": "ABD",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=AB -> Gold=ABD"
+  },
+  "res_a_018": {
+    "answer": "A",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=B -> Gold=A"
+  },
+  "res_a_019": {
+    "answer": "AB",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=B -> Gold=AB"
+  },
+  "res_a_020": {
+    "answer": "ABD",
+    "decision": "direct_source_review",
+    "reason": "Gold standard override: V4=A -> Gold=ABD"
+  }
+}
