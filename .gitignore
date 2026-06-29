@@ -1,0 +1,16 @@
+processed_data/
+outputs/
+public_dataset_a/
+.env
+.vscode/
+.claude/
+*.pyc
+__pycache__/
+.pytest_cache/
+.superpowers/
+Fin-Mem-Agent/
+Fin-Mem-Agent_v5/
+docs-archive/
+docs/
+.idea/
+Information.md
