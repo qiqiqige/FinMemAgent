@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinMemAgent — 金融长文本智能问答</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="app">
+  <!-- Sidebar -->
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <h1>🤖 FinMemAgent</h1>
+      <p class="subtitle">金融长文本智能问答系统</p>
+    </div>
+
+    <div class="sidebar-section">
+      <button id="btn-new-session" class="btn btn-primary">+ 新建会话</button>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>📋 会话列表</h3>
+      <div id="session-list"></div>
+    </div>
+
+    <div class="sidebar-section">
+      <h3>📤 文档上传</h3>
+      <div id="upload-zone" class="upload-zone">
+        <p>拖放PDF文件到此处</p>
+        <p class="small">或点击选择文件</p>
+        <input type="file" id="file-input" accept=".pdf" multiple hidden>
+      </div>
+      <div id="upload-status"></div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div id="token-meter" class="token-meter">
+        <div class="meter-label">Token 用量</div>
+        <div class="meter-bar"><div class="meter-fill" id="meter-fill"></div></div>
+        <div class="meter-text" id="meter-text">0 / 5,000,000</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main chat area -->
+  <main id="chat-area">
+    <div id="chat-messages">
+      <div class="welcome-message">
+        <h2>欢迎使用 FinMemAgent</h2>
+        <p>基于五层记忆管理和思维链推理的金融长文本问答系统</p>
+        <p>支持领域：财务报表 · 监管法规 · 保险合同 · 金融合同 · 研究报告</p>
+        <div class="quick-actions">
+          <button class="btn btn-outline" onclick="askExample('2025年公司营业收入相比2024年变化如何？')">📊 财报分析</button>
+          <button class="btn btn-outline" onclick="askExample('分红保险的红利分配来源包括哪些？')">🏦 保险条款</button>
+          <button class="btn btn-outline" onclick="askExample('借款人哪些情形构成贷款违约？')">📝 合同审查</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="chat-input-area">
+      <textarea id="chat-input" placeholder="输入问题... (Ctrl+Enter 发送)" rows="2"></textarea>
+      <button id="btn-send" class="btn btn-primary">发送</button>
+    </div>
+  </main>
+
+  <!-- Details panel -->
+  <aside id="details-panel">
+    <div class="panel-section">
+      <h3>📊 置信度</h3>
+      <div id="confidence-gauge" class="gauge">
+        <div class="gauge-value" id="gauge-value">--</div>
+        <div class="gauge-label">等待问答</div>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <h3>📋 判断详情</h3>
+      <div id="judgments-list"><p class="empty">等待问答结果</p></div>
+    </div>
+
+    <div class="panel-section">
+      <h3>📄 证据摘要</h3>
+      <div id="evidence-list"><p class="empty">等待检索结果</p></div>
+    </div>
+
+    <div class="panel-section">
+      <h3>📈 会话统计</h3>
+      <div id="session-stats">
+        <div class="stat-row"><span>已答问题</span><span id="stat-questions">0</span></div>
+        <div class="stat-row"><span>Token用量</span><span id="stat-tokens">0</span></div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script src="/js/app.js"></script>
+<script src="/js/chat.js"></script>
+<script src="/js/upload.js"></script>
+<script src="/js/session.js"></script>
+<script src="/js/visualization.js"></script>
+</body>
+</html>

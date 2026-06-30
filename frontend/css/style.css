@@ -1,0 +1,204 @@
+/* FinMemAgent Frontend Styles — Financial Dashboard Theme */
+
+:root {
+  --primary: #1a73e8;
+  --primary-hover: #1557b0;
+  --bg: #f8f9fa;
+  --sidebar-bg: #1e293b;
+  --sidebar-text: #e2e8f0;
+  --card-bg: #fff;
+  --border: #e0e0e0;
+  --text: #212529;
+  --text-secondary: #64748b;
+  --success: #0d904f;
+  --warn: #e37400;
+  --danger: #d93025;
+  --radius: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  overflow: hidden;
+}
+
+#app {
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar */
+#sidebar {
+  width: 280px;
+  min-width: 280px;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.sidebar-header { padding: 12px 0 20px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 16px; }
+.sidebar-header h1 { font-size: 20px; margin-bottom: 4px; }
+.sidebar-header .subtitle { font-size: 12px; color: var(--text-secondary); }
+
+.sidebar-section { margin-bottom: 20px; }
+.sidebar-section h3 { font-size: 13px; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; }
+
+.sidebar-footer { margin-top: auto; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.1); }
+
+/* Buttons */
+.btn { padding: 8px 16px; border: none; border-radius: var(--radius); cursor: pointer; font-size: 14px; font-weight: 500; }
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn-outline:hover { background: #f1f3f4; }
+
+/* Session list */
+.session-item {
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  margin-bottom: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  background: rgba(255,255,255,0.05);
+}
+.session-item:hover { background: rgba(255,255,255,0.1); }
+.session-item.active { background: var(--primary); }
+.session-item .sess-name { font-weight: 500; }
+.session-item .sess-meta { font-size: 11px; color: var(--text-secondary); }
+
+/* Upload */
+.upload-zone {
+  border: 2px dashed rgba(255,255,255,0.2);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 13px;
+}
+.upload-zone:hover { border-color: var(--primary); }
+.upload-zone .small { font-size: 11px; color: var(--text-secondary); }
+
+/* Token meter */
+.token-meter { color: var(--sidebar-text); font-size: 12px; }
+.meter-label { margin-bottom: 4px; }
+.meter-bar { height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; margin-bottom: 4px; }
+.meter-fill { height: 100%; background: var(--success); border-radius: 3px; width: 0%; transition: width 0.3s; }
+.meter-fill.warn { background: var(--warn); }
+.meter-fill.danger { background: var(--danger); }
+
+/* Chat Area */
+#chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+#chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.welcome-message {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+}
+.welcome-message h2 { color: var(--text); margin-bottom: 8px; }
+.quick-actions { margin-top: 24px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+/* Message bubbles */
+.message { margin-bottom: 20px; animation: fadeIn 0.3s; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.message.user .bubble { background: var(--primary); color: white; margin-left: auto; }
+.message.assistant .bubble { background: var(--card-bg); border: 1px solid var(--border); }
+
+.bubble {
+  max-width: 80%;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  box-shadow: var(--shadow);
+}
+
+.bubble .answer-highlight {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--primary);
+  padding: 8px 0;
+}
+
+.bubble .confidence-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.conf-high { background: #e6f4ea; color: var(--success); }
+.conf-mid { background: #fef7e0; color: var(--warn); }
+.conf-low { background: #fce8e6; color: var(--danger); }
+
+.bubble .reasoning { font-size: 12px; color: var(--text-secondary); margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); white-space: pre-wrap; }
+
+/* Input area */
+#chat-input-area {
+  display: flex;
+  gap: 8px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  background: var(--card-bg);
+}
+
+#chat-input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  resize: none;
+  font-family: inherit;
+}
+#chat-input:focus { outline: none; border-color: var(--primary); }
+
+/* Details Panel */
+#details-panel {
+  width: 300px;
+  min-width: 300px;
+  background: var(--card-bg);
+  border-left: 1px solid var(--border);
+  padding: 16px;
+  overflow-y: auto;
+}
+.panel-section { margin-bottom: 24px; }
+.panel-section h3 { font-size: 14px; margin-bottom: 10px; color: var(--text); }
+.empty { color: var(--text-secondary); font-size: 13px; font-style: italic; }
+
+/* Gauge */
+.gauge { text-align: center; padding: 16px; }
+.gauge-value { font-size: 48px; font-weight: bold; color: var(--primary); }
+.gauge-label { font-size: 12px; color: var(--text-secondary); }
+
+/* Judgments */
+.judgment-item { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.judgment-item .opt { font-weight: 600; }
+.judgment-item .verdict-true { color: var(--success); }
+.judgment-item .verdict-false { color: var(--danger); }
+.judgment-item .verdict-unknown { color: var(--warn); }
+
+/* Evidence */
+.evidence-item { font-size: 12px; padding: 6px 8px; margin-bottom: 4px; background: #f8f9fa; border-radius: 4px; border-left: 3px solid var(--primary); }
+
+/* Stats */
+.stat-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 13px; border-bottom: 1px solid var(--border); }
