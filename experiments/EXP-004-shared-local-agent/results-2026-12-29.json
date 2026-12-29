@@ -1,0 +1,17 @@
+{
+  "experiment": "EXP-004-shared-local-agent",
+  "status": "blocked",
+  "model": "Qwen/Qwen3-0.6B",
+  "shared_weights": true,
+  "runtime_check": {
+    "conda_env": "pytorch",
+    "python": "3.9.21",
+    "torch_cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_count": 1,
+    "vllm_importable": false
+  },
+  "model_called": false,
+  "blocker": "vllm==0.11.0 在 Windows 本地构建时因长路径资源打包失败，当前环境没有可导入的 vllm 模块",
+  "next_run": "在 Linux CUDA 主机运行 scripts/serve_qwen3_vllm.sh，或安装兼容当前 Windows/CUDA 的 vLLM 构建后再执行 ENABLE_MODEL_CALLS=1 的端到端 smoke test"
+}

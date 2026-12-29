@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from agent.schemas import RetrievalResult
 
 from agent.retrieve.coverage import (

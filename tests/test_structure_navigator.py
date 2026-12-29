@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from agent.index.bm25 import BM25SearchIndex
 from agent.retrieve.structure_navigator import StructureNavigator
 from agent.schemas import Chunk

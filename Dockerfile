@@ -1,24 +1,13 @@
 FROM python:3.11-slim
 
 WORKDIR /app
+ENV PYTHONUNBUFFERED=1 PYTHONIOENCODING=utf-8 ENABLE_MODEL_CALLS=0
 
-# Install system dependencies for PDF processing
-RUN apt-get update && apt-get install -y \
-    libmupdf-dev \
-    && rm -rf /var/lib/apt/lists/*
-
-# Install Python dependencies
-COPY requirements.txt .
+COPY requirements.txt pyproject.toml README.md ./
 RUN pip install --no-cache-dir -r requirements.txt
-
-# Copy application code
 COPY . .
+RUN mkdir -p runtime/uploads runtime/documents runtime/model
 
-# Create directories
-RUN mkdir -p sessions uploads outputs index_store
-
-# Expose port
-EXPOSE 8080
-
-# Start the application
-CMD ["python", "-m", "uvicorn", "backend.app:app", "--host", "0.0.0.0", "--port", "8080"]
+EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"
+CMD ["python", "-m", "uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]

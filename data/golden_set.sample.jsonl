@@ -1,0 +1,2 @@
+{"id":"fin_reports_001","query":"比较公司A与公司B 2024年研发投入占营业收入比例","gold_doc_ids":["company_a_2024_annual","company_b_2024_annual"],"gold_evidence_ids":["a_rnd_ratio_p42","b_rnd_ratio_p61"],"answer":"待填入人工金标","domain":"financial_reports"}
+{"id":"regulatory_001","query":"某担保事项是否需要股东会审议，并给出法条定位","gold_doc_ids":["strict_csrc_035"],"gold_evidence_ids":["csrc_035_article_47"],"answer":"待填入人工金标","domain":"regulatory"}

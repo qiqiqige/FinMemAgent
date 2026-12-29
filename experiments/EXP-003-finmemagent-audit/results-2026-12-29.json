@@ -1,0 +1,25 @@
+{
+  "experiment": "EXP-003-finmemagent-audit",
+  "answer_key_available": false,
+  "model_called": false,
+  "upstream_commit": "90437b158f064851ec1ff5a8fb312e33072ff424",
+  "health": {
+    "present": true,
+    "root": "E:\\桌面文件\\FinGraph_Insight_with_FinMemAgent\\FinGraph-Insight",
+    "commit": "90437b158f064851ec1ff5a8fb312e33072ff424",
+    "legacy_pipeline_present": true,
+    "retriever_reference_present": true,
+    "index_exists": false,
+    "index_path": "E:\\桌面文件\\FinGraph_Insight_with_FinMemAgent\\FinGraph-Insight\\index_store\\financeagent.sqlite",
+    "runtime_policy": "read_only_baseline"
+  },
+  "dry_run_task_type": "cross_document_comparison",
+  "dry_run_stage_count": 7,
+  "required_agents_present": [
+    "planner",
+    "retrieval_agent",
+    "synthesizer",
+    "verifier"
+  ],
+  "pass": true
+}

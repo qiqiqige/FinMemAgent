@@ -1,17 +1,33 @@
-version: '3.8'
-
 services:
-  finmem-agent:
+  backend:
     build: .
-    ports:
-      - "8080:8080"
     environment:
-      - DASHSCOPE_API_KEY=${DASHSCOPE_API_KEY}
-    volumes:
-      - ./index_store:/app/index_store
-      - ./processed_data:/app/processed_data
-      - ./sessions:/app/sessions
-      - ./uploads:/app/uploads
-      - ./outputs:/app/outputs
-      - ./configs:/app/configs
-    restart: unless-stopped
+      ENABLE_MODEL_CALLS: "0"
+      MODEL_BASE_URL: http://host.docker.internal:8001/v1
+      MODEL_NAME: Qwen/Qwen3-0.6B
+      POSTGRES_DSN: postgresql://fingraph:fingraph@postgres:5432/fingraph
+      REDIS_URL: redis://redis:6379/0
+      QDRANT_URL: http://qdrant:6333
+    ports: ["8000:8000"]
+    depends_on: [postgres, redis, qdrant]
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: fingraph
+      POSTGRES_PASSWORD: fingraph
+      POSTGRES_DB: fingraph
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports: ["6333:6333", "6334:6334"]
+    volumes: ["qdrantdata:/qdrant/storage"]
+  phoenix:
+    image: arizephoenix/phoenix:latest
+    ports: ["6006:6006"]
+volumes:
+  pgdata:
+  qdrantdata:

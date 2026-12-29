@@ -1,0 +1,49 @@
+{
+  "experiment": "EXP-001-baseline",
+  "status": "needs_clarification",
+  "answer": "当前证据不足以支持可审计结论。请补充或确认以下信息后重试：claim_support、value、unit_or_period。",
+  "quality": {
+    "citation_coverage": 0.0,
+    "mean_support": 0.0,
+    "quality_gate_pass": 0.0
+  },
+  "token_used": 0,
+  "trace": [
+    {
+      "stage": "planner",
+      "detail": "classified as table_or_calculation",
+      "plan_steps": 4
+    },
+    {
+      "stage": "retrieval",
+      "detail": "compressed evidence under budget",
+      "candidate_count": 0,
+      "selected_count": 0,
+      "compression_ratio": 0.0
+    },
+    {
+      "stage": "table_analyst",
+      "detail": "prepared table facts for typed calculator"
+    },
+    {
+      "stage": "verifier",
+      "detail": "evidence support checked",
+      "citations": 0,
+      "needs_clarification": true
+    },
+    {
+      "stage": "quality_gate",
+      "detail": "blocked unsupported or over-budget answer"
+    },
+    {
+      "stage": "clarifier",
+      "detail": "requested missing scope or evidence",
+      "missing": [
+        "claim_support",
+        "value",
+        "unit_or_period"
+      ]
+    }
+  ],
+  "answer_key_available": false
+}
