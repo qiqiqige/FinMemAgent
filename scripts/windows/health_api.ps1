@@ -1,4 +1,4 @@
-param([string]$BaseUrl = "http://localhost:8000")
+param([string]$BaseUrl = $(if ($env:BACKEND_PORT) { "http://localhost:$($env:BACKEND_PORT)" } else { "http://localhost:18000" }))
 $ErrorActionPreference = "Stop"
 $health = Invoke-RestMethod -Uri ($BaseUrl.TrimEnd('/') + "/health") -Method Get -TimeoutSec 5
 $health | ConvertTo-Json -Depth 8

@@ -16,7 +16,7 @@ from backend.app.graph.quality import quality_gate
 from backend.app.graph.state import AgentState
 
 
-def build_graph() -> Any:
+def build_graph(checkpointer: Any | None = None) -> Any:
     """Build the production LangGraph workflow.
 
     LangGraph is a required runtime dependency. Import failures are surfaced at
@@ -43,4 +43,4 @@ def build_graph() -> Any:
     )
     graph.add_edge("clarifier", END)
     graph.add_edge("synthesizer", END)
-    return graph.compile()
+    return graph.compile(checkpointer=checkpointer)

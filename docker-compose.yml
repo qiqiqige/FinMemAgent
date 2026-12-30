@@ -3,13 +3,15 @@ services:
     build: .
     environment:
       ENABLE_MODEL_CALLS: "0"
-      MODEL_BASE_URL: http://host.docker.internal:8001/v1
+      MODEL_BASE_URL: http://host.docker.internal:${MODEL_HOST_PORT:-18001}/v1
       MODEL_NAME: Qwen/Qwen3-0.6B
       POSTGRES_DSN: postgresql://fingraph:fingraph@postgres:5432/fingraph
       REDIS_URL: redis://redis:6379/0
       QDRANT_URL: http://qdrant:6333
-    ports: ["8000:8000"]
-    depends_on: [postgres, redis, qdrant]
+      ENABLE_TELEMETRY: "1"
+      PHOENIX_COLLECTOR_ENDPOINT: http://phoenix:6006
+    ports: ["${BACKEND_PORT:-18000}:8000"]
+    depends_on: [postgres, redis, qdrant, phoenix]
   postgres:
     image: postgres:16
     environment:
@@ -27,7 +29,14 @@ services:
     volumes: ["qdrantdata:/qdrant/storage"]
   phoenix:
     image: arizephoenix/phoenix:latest
+    environment:
+      PHOENIX_ENABLE_AUTH: "false"
+      PHOENIX_SQL_DATABASE_URL: postgresql://fingraph:fingraph@postgres:5432/fingraph
+      PHOENIX_WORKING_DIR: /phoenix
     ports: ["6006:6006"]
+    volumes: ["phoenixdata:/phoenix"]
+    depends_on: [postgres]
 volumes:
   pgdata:
   qdrantdata:
+  phoenixdata:

@@ -1,4 +1,4 @@
-param([int]$Port = 8000)
+param([int]$Port = $(if ($env:BACKEND_PORT) { [int]$env:BACKEND_PORT } else { 18000 }))
 $ErrorActionPreference = "Stop"
 $root = (Get-Location).Path
 $logDir = Join-Path $root "runtime/api"

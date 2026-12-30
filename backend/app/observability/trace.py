@@ -36,8 +36,9 @@ class TraceEvent:
 
 
 class TraceStore:
-    def __init__(self, path: str | Path | None = None) -> None:
+    def __init__(self, path: str | Path | None = None, telemetry: Any | None = None) -> None:
         self.path = Path(path) if path else None
+        self.telemetry = telemetry
         if self.path:
             self.path.parent.mkdir(parents=True, exist_ok=True)
         self._events: dict[str, list[dict[str, Any]]] = {}
@@ -49,6 +50,8 @@ class TraceStore:
             if self.path:
                 with self.path.open("a", encoding="utf-8") as handle:
                     handle.write(json.dumps({"thread_id": thread_id, **event}, ensure_ascii=False) + "\n")
+            if self.telemetry is not None:
+                self.telemetry.record_event({"thread_id": thread_id, **event})
 
     def get(self, thread_id: str) -> list[dict[str, Any]]:
         with self._lock:

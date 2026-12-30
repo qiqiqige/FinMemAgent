@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-MODEL_PATH="${1:-models/modelscope/models/Qwen--Qwen3-0.6B/snapshots/master}"
+MODEL_PATH="${1:-models/modelscope/Qwen/Qwen3-0___6B}"
 if ! command -v nvidia-smi >/dev/null 2>&1; then
   echo "nvidia-smi not found. Run this script on the GPU host inside conda activate pytorch." >&2
   exit 2

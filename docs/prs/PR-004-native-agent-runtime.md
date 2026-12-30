@@ -21,6 +21,8 @@
 - `backend/app/agents` 提供 Pydantic 消息合同、Coordinator 和共享 endpoint 路由
 - `backend/app/graph` 使用真实 LangGraph StateGraph。没有导入旧 PipelineService
 - `backend/app/observability` 写入可回放 trace。`/ui` 暴露基础上传和对话前端
+- `backend/app/infra` 接入 PostgresSaver、Redis cache 和 Qdrant server/local persistence
+- `backend/app/observability/telemetry.py` 接入 Phoenix/Langfuse OTLP exporter
 - `scripts/windows`、Dockerfile 和 compose 提供启动、停止、健康检查和排障入口
 
 ## 个人贡献
@@ -39,10 +41,13 @@
 
 ## 测试结果
 
-- `303 passed, 13 skipped, 2 warnings`
+- `307 passed, 13 skipped, 4 warnings`
 - HTTP smoke 验证 `/health`、`/v1/agents/manifest`、`/v1/model/health`、`/v1/chat` 和 trace
+- Docker smoke 验证 PostgreSQL、Redis、Qdrant、Phoenix。checkpoint 表已写入记录，Redis 已命中 retrieval cache，Phoenix `/v1/traces` 返回 200
+- Docker backend 镜像已构建并在主机 `18000` 端口启动，容器 `/health` 和 `/v1/chat` smoke 已通过。Windows 保留端口导致 Compose 的传统 8000 绑定失败，因此使用可配置的 `BACKEND_PORT`，默认 18000。
+- Qwen3-0.6B Transformers 服务已在 RTX 4060 CUDA 上加载并完成 OpenAI-compatible 请求
 - 弱标签导入 100 条，均为 `is_training_gold=false`
-- 没有调用真实模型，也没有虚构准确率、QPS 或线上延迟
+- 未虚构准确率、QPS 或线上延迟。单次 Transformers smoke 的 1.811 秒只作为开发观测
 
 ## Token 变化
 
@@ -51,6 +56,7 @@
 ## 失败样例和阻塞
 
 - Windows 本地安装 `vllm==0.11.0` 在 wheel 构建的长路径资源阶段失败，当前环境无法导入 vLLM。该状态标记为 `EXP-004 blocked`，没有把 dry-run 当成部署结果。
+- WSL Docker 的 `vllm/vllm-openai:latest` 正在下载，必须等容器启动并通过 `/v1/models`、`/v1/chat/completions` 后才能解除该阻塞。
 - 无人工复核时，DeepSeek 结果只用于 evaluation/preference candidate，不能证明逐题正确。
 
 ## 回滚方式
@@ -59,6 +65,5 @@
 
 ## 尚未解决的问题
 
-- 真实本地模型服务需要 Linux CUDA 或兼容 Windows 的 vLLM 构建
-- PostgreSQL checkpoint、Redis cache、Qdrant 持久化和 Phoenix/Langfuse exporter 仍需接入并做集成测试
+- vLLM WSL 镜像和实际推理启动仍需完成最终验收
 - 需要人工复核样本后再训练工具选择、停止策略和偏好优化模型

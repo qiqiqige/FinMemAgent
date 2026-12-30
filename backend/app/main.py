@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import os
+import hashlib
+import json
 import re
 import subprocess
 import uuid
@@ -19,12 +21,16 @@ from backend.app.agents.model_router import LogicalAgentRouter, ROLE_PROMPTS
 from backend.app.compression.context_policy import ContextCompressor
 from backend.app.document import DocumentParser, DocumentStore
 from backend.app.graph.workflow import build_graph
+from backend.app.infra.cache import RedisEvidenceCache
+from backend.app.infra.checkpoint import PostgresCheckpointRuntime
 from backend.app.integrations.finmemagent_bridge import FinMemAgentBridge
 from backend.app.infra.status import infrastructure_status
 from backend.app.model_client import OpenAICompatibleClient
 from backend.app.memory.budget import estimate_tokens
 from backend.app.observability import TraceStore
+from backend.app.observability.telemetry import TelemetryManager
 from backend.app.retrieval.service import RetrievalService
+from backend.app.retrieval.qdrant_store import QdrantEvidenceStore
 from backend.app.rl.reward import compute_reward
 from backend.app.schemas import (
     AgentInvokeRequest,
@@ -40,13 +46,22 @@ from backend.app.tools.builtin import build_default_registry
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-_graph = build_graph()
+_checkpoint_runtime = PostgresCheckpointRuntime(settings.postgres_dsn) if settings.postgres_dsn else None
+_checkpointer = _checkpoint_runtime.open() if _checkpoint_runtime else None
+_graph = build_graph(_checkpointer)
 _parser = DocumentParser()
 _document_store = DocumentStore(settings.document_store_dir)
 _retrieval = RetrievalService()
+_qdrant = QdrantEvidenceStore(
+    url=settings.qdrant_url,
+    path=settings.qdrant_path,
+    collection=settings.qdrant_collection,
+)
 for _chunk in _document_store.chunks():
     _retrieval.add_chunks([_chunk])
+_qdrant.upsert_chunks(_document_store.chunks())
 _tools = build_default_registry(_retrieval)
+_cache = RedisEvidenceCache(settings.redis_url, settings.redis_cache_ttl_seconds)
 _model_client = OpenAICompatibleClient(
     settings.model_base_url,
     settings.model_name,
@@ -59,7 +74,8 @@ _finmem_bridge = FinMemAgentBridge(
     upstream_root=Path(settings.finmemagent_root),
     index_path=Path(settings.finmem_index_path) if settings.finmem_index_path else None,
 )
-_trace_store = TraceStore(Path("runtime/traces.jsonl"))
+_telemetry = TelemetryManager.from_settings(settings)
+_trace_store = TraceStore(Path("runtime/traces.jsonl"), telemetry=_telemetry)
 _compressor = ContextCompressor()
 
 
@@ -143,7 +159,19 @@ if FastAPI is not None:
 
     @app.get("/v1/infra/health")
     def infra_health() -> dict[str, Any]:
-        return infrastructure_status(settings)
+        status = infrastructure_status(settings)
+        status["services"]["postgresql_checkpoint"]["runtime"] = {
+            "configured": _checkpointer is not None,
+            "setup": _checkpointer is not None,
+        }
+        status["services"]["redis_cache"]["runtime"] = _cache.health()
+        status["services"]["qdrant"]["runtime"] = _qdrant.health()
+        status["services"]["observability"]["runtime"] = _telemetry.health()
+        return status
+
+    @app.get("/v1/observability/health")
+    def observability_health() -> dict[str, Any]:
+        return _telemetry.health()
 
     @app.post("/v1/rl/reward")
     def rl_reward(request: RewardRequest) -> dict[str, float]:
@@ -157,15 +185,28 @@ if FastAPI is not None:
         for item in request.candidate_evidence:
             candidate_map[item.evidence_id] = item.model_dump()
         if request.use_retrieval and _retrieval.index.size:
-            if request.options:
-                retrieved = _retrieval.search_options(request.query, request.options, doc_ids=request.doc_ids, top_k_each=max(2, request.top_k // 2))
+            cache_key = "retrieval:" + hashlib.sha256(
+                json.dumps(
+                    {"query": request.query, "options": request.options, "doc_ids": request.doc_ids, "top_k": request.top_k},
+                    ensure_ascii=False,
+                    sort_keys=True,
+                ).encode("utf-8")
+            ).hexdigest()
+            retrieved = _cache.get_json(cache_key)
+            if retrieved is None:
+                if request.options:
+                    retrieved = _retrieval.search_options(request.query, request.options, doc_ids=request.doc_ids, top_k_each=max(2, request.top_k // 2))
+                else:
+                    retrieved = _retrieval.search(
+                        request.query,
+                        doc_ids=request.doc_ids,
+                        top_k=request.top_k,
+                        include_parents=True,
+                    )
+                retrieved.extend(_qdrant.search(request.query, top_k=request.top_k, doc_ids=request.doc_ids))
+                _cache.set_json(cache_key, retrieved)
             else:
-                retrieved = _retrieval.search(
-                    request.query,
-                    doc_ids=request.doc_ids,
-                    top_k=request.top_k,
-                    include_parents=True,
-                )
+                trace.append({"stage": "cache", "detail": "retrieval result served from Redis", "key": cache_key})
             for item in retrieved:
                 candidate_map[item["evidence_id"]] = item
             trace.append({"stage": "retrieval", "detail": "lexical evidence retrieved", "count": len(retrieved)})
@@ -183,7 +224,8 @@ if FastAPI is not None:
             "options": request.options,
         }
         try:
-            result = _graph.invoke(initial)
+            graph_config = {"configurable": {"thread_id": thread_id}} if _checkpointer else None
+            result = _graph.invoke(initial, config=graph_config)
         except Exception as exc:
             _trace_store.append(thread_id, {"stage": "runtime", "detail": "graph failed", "error": type(exc).__name__})
             return ChatResponse(
@@ -266,6 +308,7 @@ if FastAPI is not None:
             (root / f"{parsed.manifest.doc_id}{suffix}").write_bytes(content)
             _document_store.put(parsed)
             _retrieval.add_result(parsed)
+            _qdrant.upsert_chunks(parsed.chunks)
             return DocumentUploadResponse(
                 doc_id=parsed.manifest.doc_id,
                 filename=filename,
@@ -293,5 +336,11 @@ if FastAPI is not None:
     @app.post("/v1/upstream/finmemagent/plan")
     def finmemagent_plan(request: ChatRequest) -> dict[str, Any]:
         return _finmem_bridge.plan(request.query, doc_ids=request.doc_ids, token_budget=request.token_budget)
+
+    @app.on_event("shutdown")
+    def shutdown_runtime() -> None:
+        if _checkpoint_runtime:
+            _checkpoint_runtime.close()
+        _qdrant.close()
 else:
     app = None

@@ -3,7 +3,7 @@ param(
   [int]$Port = $(if ($env:MODEL_PORT) { [int]$env:MODEL_PORT } else { 8001 })
 )
 $ErrorActionPreference = "Stop"
-if (-not $ModelPath) { $ModelPath = "models/modelscope/models/Qwen--Qwen3-0.6B/snapshots/master" }
+if (-not $ModelPath) { $ModelPath = "models/modelscope/Qwen/Qwen3-0___6B" }
 if (-not (Get-Command vllm -ErrorAction SilentlyContinue)) {
   throw "vLLM is not installed in the active environment. Use scripts/serve_qwen3_vllm.sh on a Linux CUDA host or install a supported Windows build."
 }

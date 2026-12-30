@@ -26,25 +26,50 @@ FastAPI -> LangGraph -> LogicalAgentRouter -> OpenAI-compatible endpoint
                                   `-> synthesizer
 ```
 
-## Windows
+## Windows Transformers 服务
 
 ```powershell
 conda activate pytorch
 .\scripts\windows\start_api.ps1
 .\scripts\windows\health_api.ps1
-.\scripts\windows\start_qwen3.ps1 -ModelPath <本地模型路径>
+conda run -n pytorch python scripts/download_modelscope.py
+.\scripts\windows\start_transformers.ps1
+.\scripts\windows\health_transformers.ps1
 ```
 
-PowerShell 启动脚本会检查 `vllm` 命令和模型路径。当前这台 Windows 机器尝试安装 `vllm==0.11.0` 时在构建长路径资源阶段失败，因此 `vllm` 目前不能报告为已部署。失败日志和日期记录在 `reports/daily/2026-12-29.md`。不要用这个结果冒充模型服务健康。
+PowerShell 启动脚本直接运行 `backend/app/transformers_server.py`。它使用 Transformers 加载同一个 Qwen 模型进程，并提供 `/v1/models`、`/v1/chat/completions` 和 `/health`。当前 GPU 显存由桌面进程占用时，可以设置 `MODEL_DEVICE=cpu` 做功能 smoke，再切回 `auto` 做 GPU 推理。
 
-## Linux CUDA
+## Docker Desktop 和 WSL 2
+
+Docker Desktop 已通过官方 Windows 安装器安装。当前 WSL 发行版为 Ubuntu 2，Docker context 为 `desktop-linux`，Docker Engine 版本为 29.10.2。启动 Docker Desktop 后执行
+
+```powershell
+$env:Path = "C:\Program Files\Docker\Docker\resources\bin;$env:Path"
+docker compose up -d postgres redis qdrant phoenix
+docker compose ps
+```
+
+Compose 中的 backend 通过 PostgreSQL checkpoint、Redis retrieval cache、Qdrant server persistence 和 Phoenix OTLP collector 连接。
+
+## WSL vLLM 实验
+
+Windows PowerShell 可以直接调用 Docker Desktop 的 WSL2 GPU backend。模型脚本默认使用主机端口 `18001`，API 默认使用 `18000`，因为部分 Windows 安装会保留 `8000` 和 `8001` 端口。
+
+```powershell
+.\scripts\windows\start_vllm_wsl.ps1
+```
+
+停止服务使用 `scripts/windows/stop_vllm_wsl.ps1`。
 
 ```bash
-conda activate pytorch
-python scripts/check_runtime.py --require-gpu
-bash scripts/serve_qwen3_vllm.sh
-ENABLE_MODEL_CALLS=1 uvicorn backend.app.main:app --host 0.0.0.0 --port 8000
+docker run --rm --gpus all -p 8001:8000 \
+  -v "$PWD/models/modelscope:/models" \
+  vllm/vllm-openai:latest \
+  --model /models/Qwen/Qwen3-0___6B \
+  --host 0.0.0.0 --port 8000
 ```
+
+这条路线保留为 WSL GPU 实验入口。正式开发当前使用已经通过 CUDA smoke 的 Transformers 服务。Windows vLLM wheel 构建曾经失败，WSL Docker vLLM 镜像和启动结果需要单独记录，不能以镜像下载完成替代服务验收。
 
 ## 排障
 

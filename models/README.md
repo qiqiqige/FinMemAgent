@@ -7,7 +7,7 @@
 ```bash
 conda activate pytorch
 python scripts/check_runtime.py
-python scripts/run_qwen3.py --model-path models/modelscope/models/Qwen--Qwen3-0.6B/snapshots/master
+python scripts/run_qwen3.py --model-path models/modelscope/Qwen/Qwen3-0___6B
 ```
 
 如果显存允许，可以启动 OpenAI-compatible vLLM 服务
@@ -16,4 +16,4 @@ python scripts/run_qwen3.py --model-path models/modelscope/models/Qwen--Qwen3-0.
 bash scripts/serve_qwen3_vllm.sh
 ```
 
-当前远程工作区未发现 `conda`、CUDA 或 vLLM，因此这里只保留启动脚本和检查脚本，不把 CPU 环境误报成 GPU 部署成功。
+当前本机 `pytorch` Conda 环境已经验证 CUDA 推理，Qwen3-0.6B 的 Transformers 服务提供真实的 OpenAI-compatible 请求。vLLM 只在 WSL Docker 路线中单独验收，不能把镜像下载中或启动失败写成已部署。

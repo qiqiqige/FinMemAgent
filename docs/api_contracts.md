@@ -15,6 +15,7 @@
 - `GET /v1/tools` 返回 Pydantic 工具清单。
 - `GET /v1/model/health` 访问 `/v1/models` 并报告 endpoint 状态、模型名和 Key 配置状态。
 - `GET /v1/infra/health` 报告 PostgreSQL checkpoint、Redis、Qdrant 和观测端点的配置与驱动可用性。该接口不把 URL 存在误报为远程服务健康。
+- `GET /v1/observability/health` 返回 Phoenix 或 Langfuse OTLP exporter 的启用状态和配置错误。
 
 ## 评测和 RL
 

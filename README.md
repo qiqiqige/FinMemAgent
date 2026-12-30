@@ -26,7 +26,7 @@ $env:PYTHONIOENCODING = "utf-8"
 python -m pytest -q
 ```
 
-测试结果以当前工作树为准，最近一次运行是 `303 passed, 13 skipped, 2 warnings`。
+测试结果以当前工作树为准，最近一次运行是 `307 passed, 13 skipped, 4 warnings`。
 
 ## 启动 API
 
@@ -36,16 +36,20 @@ conda activate pytorch
 .\scripts\windows\health_api.ps1
 ```
 
-Linux CUDA 主机可以运行
+本地 Transformers 模型服务
 
-```bash
+```powershell
 conda activate pytorch
-bash scripts/activate_pytorch_gpu.sh
-bash scripts/serve_qwen3_vllm.sh
-ENABLE_MODEL_CALLS=1 uvicorn backend.app.main:app --host 0.0.0.0 --port 8000
+conda run -n pytorch python scripts/download_modelscope.py
+.\scripts\windows\start_transformers.ps1
+.\scripts\windows\health_transformers.ps1
+$env:ENABLE_MODEL_CALLS = "1"
+.\scripts\windows\start_api.ps1
 ```
 
-默认 API 为 `http://localhost:8000`，模型 endpoint 为 `http://localhost:8001/v1`。上传文档后，解析产物写入 `runtime/documents`，原始文件写入 `runtime/uploads`。这些目录已加入 Git 忽略规则。
+模型服务由 `backend/app/transformers_server.py` 提供 OpenAI-compatible `/v1/chat/completions`。它使用 Transformers 加载 Qwen 权重，逻辑 Agent 仍共享一个模型进程。模型会根据 `MODEL_DEVICE=auto` 选择 CUDA 或 CPU。
+
+默认 API 为 `http://localhost:18000`，模型 endpoint 为 `http://localhost:18001/v1`。这两个端口避开了本机 Windows 保留端口，也可以通过 `BACKEND_PORT` 和 `MODEL_PORT` 修改。上传文档后，解析产物写入 `runtime/documents`，原始文件写入 `runtime/uploads`。这些目录已加入 Git 忽略规则。
 
 ## API
 
@@ -92,7 +96,7 @@ data/                          小型 schema/样例数据
 
 ## 模型部署说明
 
-本机 CUDA 可见性已经验证。尝试安装 `vllm==0.11.0` 时，Windows 构建在打包长路径资源时失败，当前环境没有可导入的 `vllm` 模块。该结果已写入日报。PowerShell 启动脚本会直接报告这一安装阻塞，Linux CUDA 脚本保留真实 vLLM 启动命令。模型权重、API Key 和运行产物均不会提交到 Git。
+本机 CUDA 可见性已经验证。Windows vLLM wheel 曾在长路径构建阶段失败，因此先提供了可运行的 Transformers 服务。当前 Docker Desktop 已启用 WSL 2，PostgreSQL、Redis、Qdrant 和 Phoenix 容器已经通过健康检查。WSL vLLM 镜像正在单独验证，结果会写入日报。模型权重、API Key 和运行产物均不会提交到 Git。
 
 ## 分支和 PR
 

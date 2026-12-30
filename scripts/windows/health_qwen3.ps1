@@ -1,4 +1,4 @@
-param([string]$BaseUrl = $(if ($env:MODEL_BASE_URL) { $env:MODEL_BASE_URL } else { "http://localhost:8001/v1" }))
+param([string]$BaseUrl = $(if ($env:MODEL_BASE_URL) { $env:MODEL_BASE_URL } else { "http://localhost:18001/v1" }))
 $ErrorActionPreference = "Stop"
 try {
   $response = Invoke-RestMethod -Uri ($BaseUrl.TrimEnd('/') + "/models") -Method Get -TimeoutSec 5

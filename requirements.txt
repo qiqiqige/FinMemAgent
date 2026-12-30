@@ -7,21 +7,33 @@ PyMuPDF>=1.24.0
 python-dotenv>=1.0.0
 PyYAML>=6.0.0
 requests>=2.31.0
-fastapi>=0.115
-uvicorn[standard]>=0.30
+fastapi==0.128.8
+uvicorn[standard]==0.39.0
 pydantic>=2.7
 python-multipart>=0.0.9
-langchain>=0.3
-langgraph>=0.2
-langchain-openai>=0.2
+langchain==0.3.30
+langgraph==0.6.11
+langchain-openai==0.3.35
 rank-bm25>=0.2
-qdrant-client>=1.12
-redis>=5.0
-psycopg[binary]>=3.2
+qdrant-client==1.16.1
+redis==7.0.1
+psycopg[binary]==3.2.13
+psycopg-pool==3.3.4
+langgraph-checkpoint-postgres>=2.0.25,<3
+langfuse==3.7.0
+arize-phoenix-otel==0.14.0
+opentelemetry-sdk==1.41.1
+opentelemetry-exporter-otlp-proto-http==1.41.1
 httpx>=0.27
+transformers>=4.57
+accelerate>=1.10
+# Transformers' generation import path uses sklearn/scipy. These versions
+# have Windows wheels compatible with the Python 3.9 pytorch environment.
+scipy>=1.11,<1.12
+scikit-learn>=1.4,<1.5
 
-# Optional model training and serving on Linux/CUDA hosts
-# vllm>=0.6
+# vLLM is omitted for this Windows deployment. The runtime uses the
+# Transformers server in backend/app/transformers_server.py.
 # trl>=0.20
 # peft>=0.13
 # datasets>=3.0
