@@ -1,0 +1,9 @@
+experiment: EXP-004-shared-local-agent
+kind: gpu_runtime
+model: Qwen/Qwen3-0.6B
+endpoint: http://localhost:18001/v1
+logical_agents: [planner, document_agent, retrieval_agent, table_analyst, verifier, memory_agent, synthesizer]
+shared_weights: true
+enable_model_calls: false
+
+runtime: transformers_verified_wsl_vllm_pending

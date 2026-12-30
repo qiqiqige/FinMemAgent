@@ -1,0 +1,4 @@
+0e4f98adc7b8c44e568e7794863bf4e0eaaa11f2813b378ba3c28b3aac3bd4b9
+fingraph-insight_pgdata
+fingraph-insight_phoenixdata
+fingraph-insight_qdrantdata

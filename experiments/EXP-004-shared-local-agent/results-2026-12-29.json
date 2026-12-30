@@ -1,0 +1,28 @@
+{
+  "experiment": "EXP-004-shared-local-agent",
+  "status": "in_progress",
+  "model": "Qwen/Qwen3-0.6B",
+  "shared_weights": true,
+  "runtime_check": {
+    "conda_env": "pytorch",
+    "python": "3.9.21",
+    "torch_cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_count": 1,
+    "windows_vllm_importable": false,
+    "windows_vllm_blocker": "vllm==0.11.0 wheel build failed at long-path resource packaging",
+    "wsl_docker_gpu_passthrough": true,
+    "wsl_vllm_image": "pulling"
+  },
+  "transformers_runtime": {
+    "status": "verified",
+    "endpoint": "http://127.0.0.1:18001/v1",
+    "cuda": true,
+    "short_request": "测试成功",
+    "observed_seconds": 1.811,
+    "weight_file_bytes": 1503300328
+  },
+  "model_called": true,
+  "blocker": "WSL vLLM image download has not completed, so vLLM startup and endpoint smoke remain pending",
+  "next_run": "Run scripts/windows/start_vllm_wsl.ps1 after the image pull completes, then verify /v1/models and /v1/chat/completions"
+}

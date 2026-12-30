@@ -1,20 +1,30 @@
-processed_data/
-outputs/
-public_dataset_a/
-.env
-.vscode/
-.claude/
-*.pyc
+.venv/
 __pycache__/
+*.py[cod]
 .pytest_cache/
-Fin-Mem-Agent/
-Fin-Mem-Agent_v5/
-docs-archive/
-docs/
+.env
 .idea/
-Information.md
-.superpowers/
-public_dataset_a/
-.superpowers/
-.idea/
-Information.md
+.vscode/
+logs/
+runtime/
+data/raw/
+data/processed/
+models/modelscope/
+models/*/snapshots/
+models/*/blobs/
+models/*/refs/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+vendor/how-agentic/.git/
+
+vendor/how-agentic/
+
+# The original FinMemAgent history lives in this repository's main branch.
+# Only the read-only audit manifest is tracked under upstream/.
+upstream/FinMemAgent/
+
+# Local competition data supplied by the user
+public_dataset_upload/

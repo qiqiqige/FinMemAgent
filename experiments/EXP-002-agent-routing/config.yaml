@@ -1,0 +1,8 @@
+experiment_id: EXP-002
+name: agent_tool_routing
+branch: experiment/EXP-002-agent-routing
+model: Qwen/Qwen3-0.6B
+policy: epsilon_greedy_router
+reward: citation_support_plus_coverage_minus_cost
+seed: 7
+answer_key_available: false

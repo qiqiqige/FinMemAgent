@@ -1,0 +1,6 @@
+experiment: EXP-003-finmemagent-audit
+kind: offline_smoke
+upstream: upstream/FinMemAgent
+execute_model: false
+query: "比较两份年报的结论"
+token_budget: 1200

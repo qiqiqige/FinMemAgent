@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">稽言 Jiyan</title>
+  <desc id="desc">A teal document with a connected evidence graph and verification mark</desc>
+  <defs>
+    <linearGradient id="teal" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#14b8a6"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="#ecfdf5"/>
+  <path d="M35 25h39l19 19v53a6 6 0 0 1-6 6H35a6 6 0 0 1-6-6V31a6 6 0 0 1 6-6Z" fill="white" stroke="url(#teal)" stroke-width="6"/>
+  <path d="M74 25v19h19" fill="none" stroke="url(#teal)" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="48" cy="67" r="7" fill="#0f766e"/>
+  <circle cx="80" cy="57" r="7" fill="#14b8a6"/>
+  <circle cx="80" cy="82" r="7" fill="#14b8a6"/>
+  <path d="M54 65l19-7M54 70l19 10" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+  <path d="m43 88 8 8 18-19" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

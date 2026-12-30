@@ -1,0 +1,16 @@
+.git
+.gitignore
+.venv
+__pycache__
+.pytest_cache
+runtime
+models/modelscope
+models/*/snapshots
+models/*/blobs
+*.safetensors
+*.bin
+*.pt
+*.pth
+public_dataset_upload
+node_modules
+frontend/node_modules

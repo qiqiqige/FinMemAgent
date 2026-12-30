@@ -1,0 +1,9 @@
+experiment_id: EXP-001
+name: baseline_without_gold_answers
+branch: experiment/EXP-001-baseline
+model: Qwen/Qwen3-0.6B
+retrieval: bm25f_plus_per_document_rrf
+seed: 7
+token_budget: 4000
+data_manifest: data/manifest.jsonl
+answer_key_available: false

@@ -101,3 +101,15 @@ def test_selector_rewards_exact_metric_alias_evidence():
     selected, _ = select_evidence_set(target, [generic, metric], top_k=1, max_chars=1000)
 
     assert [item.chunk_id for item in selected] == ["metric"]
+
+from backend.app.retrieval.evidence import select_evidence
+
+
+def test_native_evidence_selection_covers_documents_and_facts():
+    candidates = [
+        {"evidence_id": "a", "doc_id": "A", "token_count": 20, "fact_ids": ["document_a"], "support_score": 0.95},
+        {"evidence_id": "b", "doc_id": "B", "token_count": 20, "fact_ids": ["document_b"], "support_score": 0.90},
+        {"evidence_id": "noise", "doc_id": "A", "token_count": 20, "fact_ids": ["noise"], "support_score": 0.20},
+    ]
+    result = select_evidence(candidates, {"document_a", "document_b"}, token_budget=45)
+    assert {item["evidence_id"] for item in result} == {"a", "b"}
