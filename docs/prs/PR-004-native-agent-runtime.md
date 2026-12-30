@@ -27,7 +27,7 @@
 
 ## 个人贡献
 
-本 PR 在原始 Git 历史上完成，当前提交位于 `refactor/native-agent-runtime`。原始 `main` 仍为 `90437b1`，没有 force push 或远程推送。
+本 PR 在原始 Git 历史上完成，当前提交位于 `refactor/native-agent-runtime`。原始 `main` 仍为 `90437b1`，没有 force push。分支已推送到原仓库，等待合并。
 
 ## 实验配置
 
@@ -46,6 +46,8 @@
 - Docker smoke 验证 PostgreSQL、Redis、Qdrant、Phoenix。checkpoint 表已写入记录，Redis 已命中 retrieval cache，Phoenix `/v1/traces` 返回 200
 - Docker backend 镜像已构建并在主机 `18000` 端口启动，容器 `/health` 和 `/v1/chat` smoke 已通过。Windows 保留端口导致 Compose 的传统 8000 绑定失败，因此使用可配置的 `BACKEND_PORT`，默认 18000。
 - Qwen3-0.6B Transformers 服务已在 RTX 4060 CUDA 上加载并完成 OpenAI-compatible 请求
+- Docker Desktop WSL 数据盘已迁移到 `E:\DockerDesktop\wsl`，C 盘 Docker 路径保留目录联接，迁移前后 VHDX SHA-256 一致，Compose 重启后健康检查通过。
+- WSL Docker 已完成 `vllm/vllm-openai:latest` 镜像下载，digest 为 `sha256:690e6f539ad5745f0637f6eb0aff180733778e80c3a15fbed66952b131456aa2`。镜像约 36.9 GB，当前未启动推理容器。
 - 弱标签导入 100 条，均为 `is_training_gold=false`
 - 未虚构准确率、QPS 或线上延迟。单次 Transformers smoke 的 1.811 秒只作为开发观测
 
@@ -56,7 +58,7 @@
 ## 失败样例和阻塞
 
 - Windows 本地安装 `vllm==0.11.0` 在 wheel 构建的长路径资源阶段失败，当前环境无法导入 vLLM。该状态标记为 `EXP-004 blocked`，没有把 dry-run 当成部署结果。
-- WSL Docker 的 `vllm/vllm-openai:latest` 正在下载，必须等容器启动并通过 `/v1/models`、`/v1/chat/completions` 后才能解除该阻塞。
+- WSL Docker 的 vLLM 镜像已经下载，但必须先停止 Transformers，再启动容器并通过 `/v1/models`、`/v1/chat/completions` 后才能解除该阻塞。当前没有把镜像下载当成部署成功。
 - 无人工复核时，DeepSeek 结果只用于 evaluation/preference candidate，不能证明逐题正确。
 
 ## 回滚方式
