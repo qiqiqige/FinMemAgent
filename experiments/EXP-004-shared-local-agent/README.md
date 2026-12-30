@@ -14,14 +14,14 @@ GPU: NVIDIA GeForce RTX 4060 Laptop GPU
 GPU count: 1
 Windows vLLM importable: False
 Transformers CUDA endpoint: verified at http://localhost:18001/v1
-WSL Docker vLLM image: pulling at the time of this report
+vLLM deployment: de-scoped by decision. Transformers is the accepted local runtime.
 ```
 
-结果写入 `results-2026-12-29.json`。Transformers 已完成一次真实短请求。vLLM 仍需等镜像完成下载并通过 endpoint smoke，不能把 GPU 可见性写成 vLLM 已部署。
+结果写入 `results-2026-12-29.json`。Transformers 已完成一次真实短请求。vLLM 不属于当前项目验收范围。
 
 ## 当前路径
 
-Windows Transformers 路线使用 `scripts/windows/start_transformers.ps1`。WSL Docker vLLM 路线使用 `scripts/windows/start_vllm_wsl.ps1`，默认主机端口为 18001。
+Windows Transformers 路线使用 `scripts/windows/start_transformers.ps1`，默认主机端口为 18001。vLLM 脚本保留为历史实验入口，不作为本项目验收目标。
 
 ## 验收
 

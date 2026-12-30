@@ -1,0 +1,18 @@
+{
+  "experiment": "EXP-005-transformers-tool-policy",
+  "status": "smoke_passed",
+  "backend": "transformers",
+  "model": "Qwen/Qwen3-0.6B",
+  "adapter": "peft-lora",
+  "records": 3,
+  "training_gold_records": 0,
+  "max_steps": 1,
+  "max_seq_length": 256,
+  "loss": 5.171968936920166,
+  "grad_norm": 6.52195,
+  "mean_token_accuracy": 0.260869562625885,
+  "train_runtime_seconds": 1.595,
+  "quality_claim": false,
+  "observed_at": "2026-12-30T10:35:00Z",
+  "notes": "One-step LoRA pipeline smoke test on synthetic non-gold records. The metrics are training diagnostics, not task accuracy."
+}

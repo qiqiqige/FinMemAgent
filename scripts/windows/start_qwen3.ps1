@@ -1,6 +1,6 @@
 param(
   [string]$ModelPath = $env:MODEL_PATH,
-  [int]$Port = $(if ($env:MODEL_PORT) { [int]$env:MODEL_PORT } else { 8001 })
+  [int]$Port = $(if ($env:MODEL_PORT) { [int]$env:MODEL_PORT } else { 18001 })
 )
 $ErrorActionPreference = "Stop"
 if (-not $ModelPath) { $ModelPath = "models/modelscope/Qwen/Qwen3-0___6B" }

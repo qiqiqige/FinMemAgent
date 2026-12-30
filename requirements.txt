@@ -32,8 +32,7 @@ accelerate>=1.10
 scipy>=1.11,<1.12
 scikit-learn>=1.4,<1.5
 
-# vLLM is omitted for this Windows deployment. The runtime uses the
-# Transformers server in backend/app/transformers_server.py.
-# trl>=0.20
-# peft>=0.13
-# datasets>=3.0
+# vLLM is intentionally out of scope for this deployment. The runtime uses
+# the Transformers server in backend/app/transformers_server.py. Training-only
+# dependencies are pinned separately in requirements-rl.txt and are not added
+# to the backend Docker image.

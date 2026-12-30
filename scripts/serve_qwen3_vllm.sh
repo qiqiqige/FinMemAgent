@@ -7,7 +7,7 @@ if ! command -v nvidia-smi >/dev/null 2>&1; then
 fi
 exec vllm serve "$MODEL_PATH" \
   --host 0.0.0.0 \
-  --port "${PORT:-8001}" \
+  --port "${PORT:-18001}" \
   --dtype auto \
   --max-model-len "${MAX_MODEL_LEN:-8192}" \
   --gpu-memory-utilization "${GPU_MEMORY_UTILIZATION:-0.80}"

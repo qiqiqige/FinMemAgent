@@ -64,6 +64,12 @@ R = 2.0 * correctness
 4. 把策略部署成 shadow mode，只记录它的选择，不影响生产回答。
 5. 通过固定回归集和人工审查后，才允许策略在低风险问题上灰度。
 
+### 当前 Transformers 实现状态
+
+本地训练和推理采用 Transformers。`requirements-rl.txt` 固定了 PEFT、TRL 和 Datasets 版本，后端镜像不安装这些训练依赖。`EXP-005-transformers-tool-policy` 已提供 LoRA SFT 的 dry-run 和一步 smoke run，样本均为 synthetic non-gold，结果只证明训练管线可以启动。
+
+下一阶段先接入人工复核的真实轨迹，再增加 DPO 或 KTO 的偏好训练，最后在离线环境验证 GRPO 的组内奖励。Qwen3-0.6B 适合工具路由、停止和澄清策略，复杂财务答案仍由证据压缩、验证器和远程模型共同约束。当前仓库没有把 smoke 指标当作准确率，也没有声称 RL 已经改善端到端质量。
+
 ## 5. 约束和回退
 
 - 任何策略不能跳过 `verify_citation`。

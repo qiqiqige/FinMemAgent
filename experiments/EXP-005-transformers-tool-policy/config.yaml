@@ -1,0 +1,10 @@
+experiment_id: EXP-005-transformers-tool-policy
+model: models/modelscope/Qwen/Qwen3-0___6B
+backend: transformers
+adapter: lora
+target: tool_selection_and_stop_policy
+max_seq_length: 512
+token_budget_hard_gate: true
+evidence_quality_gate: true
+weak_labels_as_training_gold: false
+sample_data: data/tool_policy.sample.jsonl

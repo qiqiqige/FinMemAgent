@@ -1,0 +1,12 @@
+{
+  "mode": "dry-run",
+  "records": 3,
+  "sources": [
+    "synthetic_rule_trace"
+  ],
+  "eligible_records": 0,
+  "mean_rule_reward": 3.947908,
+  "min_rule_reward": 3.7331,
+  "max_rule_reward": 4.070375,
+  "training_gold_records": 0
+}

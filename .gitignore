@@ -13,6 +13,7 @@ models/modelscope/
 models/*/snapshots/
 models/*/blobs/
 models/*/refs/
+experiments/**/checkpoints/
 *.safetensors
 *.bin
 *.pt

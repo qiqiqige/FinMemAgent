@@ -10,15 +10,21 @@
   <main class="shell">
     <header class="topbar">
       <div class="brand"><img src="../assets/jiyan.svg" alt="稽言图标" /><div><b>稽言 Jiyan</b><small>FinGraph Insight · 财报智链</small></div></div>
-      <span class="pill">Evidence-first Agent</span>
+      <div class="topbar-actions"><span class="pill">Evidence-first Agent</span><button id="refresh-health" class="ghost-button" type="button">刷新服务状态</button></div>
     </header>
     <section class="hero">
       <div><p class="eyebrow">FINANCIAL REPORTS COPILOT</p><h1>把跨文档财报问题拆成可审计的证据链</h1><p>上传财报后，规划器、检索员、表格分析员和证据审查员共同工作。每条结论都带文档定位、Token 预算和执行轨迹。</p></div>
       <div class="budget"><span>本轮预算</span><strong id="budget-value">4,000</strong><small>tokens</small></div>
     </section>
+    <section class="service-strip" aria-live="polite">
+      <div><span class="service-label">Backend</span><strong id="backend-state">检查中</strong></div>
+      <div><span class="service-label">模型</span><strong id="model-state">检查中</strong></div>
+      <div><span class="service-label">基础设施</span><strong id="infra-state">检查中</strong></div>
+      <div><span class="service-label">Agent 角色</span><strong id="agent-state">检查中</strong></div>
+    </section>
     <section class="workspace">
       <aside class="panel upload-panel"><h2>文档空间</h2><label class="upload"><input id="file-input" type="file" accept=".pdf,.docx,.xlsx,.md" /><span>选择财报或研报</span><small>解析服务接入后会保留页码、表格与章节层级</small></label><div id="file-list" class="file-list"><div class="empty">尚未上传文档</div></div></aside>
-      <section class="panel chat-panel"><h2>向稽言提问</h2><div id="messages" class="messages"><div class="message bot"><b>稽言</b><p>请告诉我需要比较的公司、年度和指标。我会先找证据，再给结论。</p></div></div><form id="chat-form"><textarea id="query" placeholder="例如：比较两家公司 2024–2025 年研发投入占比，并列出原文依据" required></textarea><div class="composer"><span id="status">未运行</span><button type="submit">开始分析</button></div></form></section>
+      <section class="panel chat-panel"><h2>向稽言提问</h2><div id="messages" class="messages"><div class="message bot"><b>稽言</b><p>请告诉我需要比较的公司、年度和指标。我会先找证据，再给结论。</p></div></div><form id="chat-form"><textarea id="query" placeholder="例如：比较两家公司 2024–2025 年研发投入占比，并列出原文依据" required></textarea><div class="composer"><span id="status">未运行</span><button id="submit-button" type="submit">开始分析</button></div></form></section>
       <aside class="panel trace-panel"><h2>执行轨迹</h2><div id="trace" class="trace"><div class="empty">发送问题后显示 Agent 节点和工具调用</div></div></aside>
     </section>
   </main>
