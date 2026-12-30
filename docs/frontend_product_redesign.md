@@ -80,3 +80,5 @@
 5. 后端不可用时首屏只显示连接横幅，不能把四个“检查中”状态格作为主内容。
 6. 空状态、运行态、完成态、澄清态和失败态均可通过静态前端验收脚本检查。
 7. 移动宽度下不能出现横向滚动，输入框和抽屉仍可操作。
+
+静态契约验收命令是 `powershell -ExecutionPolicy Bypass -File scripts/validate_frontend.ps1`。它只读取 HTML、JavaScript 和 CSS，不需要启动浏览器或后端服务。

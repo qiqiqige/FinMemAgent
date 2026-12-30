@@ -24,6 +24,7 @@
 - `backend/app/infra` 接入 PostgresSaver、Redis cache 和 Qdrant server/local persistence
 - `backend/app/observability/telemetry.py` 接入 Phoenix/Langfuse OTLP exporter
 - `scripts/windows`、Dockerfile 和 compose 提供启动、停止、健康检查和排障入口
+- `frontend` 重构为任务导向单列会话。执行计划内嵌回答流，trace 进入审计抽屉，引用进入证据抽屉，空状态提供场景卡和示例文档。
 
 ## 个人贡献
 
@@ -41,7 +42,8 @@
 
 ## 测试结果
 
-- `308 passed, 13 skipped, 4 warnings`
+- `313 passed, 13 skipped, 4 warnings`
+- 前端契约测试 `5 passed`，Node `--check frontend/app.js` 通过
 - HTTP smoke 验证 `/health`、`/v1/agents/manifest`、`/v1/model/health`、`/v1/chat` 和 trace
 - Docker smoke 验证 PostgreSQL、Redis、Qdrant、Phoenix。checkpoint 表已写入记录，Redis 已命中 retrieval cache，Phoenix `/v1/traces` 返回 200
 - Docker backend 镜像已构建并在主机 `18000` 端口启动，容器 `/health` 和 `/v1/chat` smoke 已通过。Windows 保留端口导致 Compose 的传统 8000 绑定失败，因此使用可配置的 `BACKEND_PORT`，默认 18000。

@@ -3,31 +3,141 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>稽言 · FinGraph Insight</title>
+  <meta name="theme-color" content="#f6f4ef" />
+  <title>稽言 · 财报研究助手</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <main class="shell">
-    <header class="topbar">
-      <div class="brand"><img src="../assets/jiyan.svg" alt="稽言图标" /><div><b>稽言 Jiyan</b><small>FinGraph Insight · 财报智链</small></div></div>
-      <div class="topbar-actions"><span class="pill">Evidence-first Agent</span><button id="refresh-health" class="ghost-button" type="button">刷新服务状态</button></div>
+  <main class="app-shell">
+    <header class="app-header">
+      <a class="brand" href="./" aria-label="稽言首页">
+        <span class="brand-mark"><img src="../assets/jiyan.svg" alt="" /></span>
+        <span class="brand-copy"><strong>稽言</strong><small>FinGraph Insight · 财报研究助手</small></span>
+      </a>
+      <div class="header-actions">
+        <button id="session-title" class="session-switch" type="button" aria-label="当前会话">新建研究</button>
+        <span id="connection-status" class="connection-status" data-state="checking"><i></i><span>连接中</span></span>
+        <button id="audit-toggle" class="header-button" type="button" aria-controls="audit-drawer" aria-expanded="false">审计记录</button>
+      </div>
     </header>
-    <section class="hero">
-      <div><p class="eyebrow">FINANCIAL REPORTS COPILOT</p><h1>把跨文档财报问题拆成可审计的证据链</h1><p>上传财报后，规划器、检索员、表格分析员和证据审查员共同工作。每条结论都带文档定位、Token 预算和执行轨迹。</p></div>
-      <div class="budget"><span>本轮预算</span><strong id="budget-value">4,000</strong><small>tokens</small></div>
-    </section>
-    <section class="service-strip" aria-live="polite">
-      <div><span class="service-label">Backend</span><strong id="backend-state">检查中</strong></div>
-      <div><span class="service-label">模型</span><strong id="model-state">检查中</strong></div>
-      <div><span class="service-label">基础设施</span><strong id="infra-state">检查中</strong></div>
-      <div><span class="service-label">Agent 角色</span><strong id="agent-state">检查中</strong></div>
-    </section>
-    <section class="workspace">
-      <aside class="panel upload-panel"><h2>文档空间</h2><label class="upload"><input id="file-input" type="file" accept=".pdf,.docx,.xlsx,.md" /><span>选择财报或研报</span><small>解析服务接入后会保留页码、表格与章节层级</small></label><div id="file-list" class="file-list"><div class="empty">尚未上传文档</div></div></aside>
-      <section class="panel chat-panel"><h2>向稽言提问</h2><div id="messages" class="messages"><div class="message bot"><b>稽言</b><p>请告诉我需要比较的公司、年度和指标。我会先找证据，再给结论。</p></div></div><form id="chat-form"><textarea id="query" placeholder="例如：比较两家公司 2024–2025 年研发投入占比，并列出原文依据" required></textarea><div class="composer"><span id="status">未运行</span><button id="submit-button" type="submit">开始分析</button></div></form></section>
-      <aside class="panel trace-panel"><h2>执行轨迹</h2><div id="trace" class="trace"><div class="empty">发送问题后显示 Agent 节点和工具调用</div></div></aside>
+
+    <div id="connection-banner" class="connection-banner" role="status" aria-live="polite" hidden>
+      <span class="banner-icon">!</span>
+      <span id="connection-banner-text">暂时无法连接服务，请稍后重试。</span>
+      <button id="retry-connection" class="banner-action" type="button">重试</button>
+    </div>
+
+    <section class="conversation-shell" aria-label="财报研究会话">
+      <div class="conversation-column">
+        <section id="empty-state" class="empty-state" aria-labelledby="welcome-title">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>金融研究工作台</div>
+          <h1 id="welcome-title">问一份财报，<em>得到有页码的答案</em></h1>
+          <p class="welcome-copy">把跨文档比较、表格核对和条款查找交给稽言。每个结论都会保留原文位置，方便复核和引用。</p>
+
+          <form id="chat-form" class="prompt-composer" autocomplete="off">
+            <div class="composer-toolbar">
+              <label class="route-control" for="route-select">
+                <span class="route-glyph">✦</span>
+                <select id="route-select" aria-label="选择调度方式">
+                  <option value="auto">智能调度</option>
+                  <option value="planner">规划助手</option>
+                  <option value="retrieval">检索助手</option>
+                  <option value="table_analyst">表格分析</option>
+                  <option value="verifier">引用复核</option>
+                </select>
+              </label>
+              <span class="toolbar-hint">自动拆解任务并保留证据链</span>
+            </div>
+            <textarea id="query" rows="3" placeholder="问问这份财报里的收入、利润或风险……" aria-label="输入研究问题" required></textarea>
+            <div id="document-context" class="document-context" aria-live="polite">
+              <div class="context-empty"><span class="paperclip">⌕</span><span>可添加财报、研报或合同作为研究范围</span></div>
+              <div id="file-list" class="file-list" hidden></div>
+            </div>
+            <div class="composer-footer">
+              <div class="composer-tools">
+                <button id="attach-button" class="tool-button" type="button" aria-label="添加文档"><span>＋</span>添加文档</button>
+                <input id="file-input" type="file" accept=".pdf,.docx,.xlsx,.md,.txt" hidden />
+                <span id="status" class="run-status">准备就绪</span>
+              </div>
+              <div class="submit-actions"><button id="stop-button" class="stop-button" type="button" hidden>停止</button><button id="submit-button" class="submit-button" type="submit"><span>开始研究</span><kbd>↵</kbd></button></div>
+            </div>
+          </form>
+
+          <div id="scenario-grid" class="scenario-grid" aria-label="研究场景">
+            <button class="scenario-card" type="button" data-prompt="比较两家公司 2024–2025 年的收入、毛利率和研发投入，并列出页码依据。">
+              <span class="scenario-icon scenario-icon-chart">↗</span>
+              <span><strong>财务指标对比</strong><small>跨公司、跨年度看变化</small></span>
+              <span class="scenario-arrow">→</span>
+            </button>
+            <button class="scenario-card" type="button" data-prompt="核对这份年报中 2025 年现金流量表的主要项目和单位，并指出表格位置。">
+              <span class="scenario-icon scenario-icon-table">▦</span>
+              <span><strong>表格核对</strong><small>恢复表头、单位和年度</small></span>
+              <span class="scenario-arrow">→</span>
+            </button>
+            <button class="scenario-card" type="button" data-prompt="查找合同中关于提前解除、违约责任和赔偿上限的条款，保留原文引用。">
+              <span class="scenario-icon scenario-icon-doc">◫</span>
+              <span><strong>监管条款查询</strong><small>定位监管和合同原文</small></span>
+              <span class="scenario-arrow">→</span>
+            </button>
+            <button class="scenario-card" type="button" data-prompt="扫描这份研报里关于流动性、集中度和监管变化的风险信号，并给出证据。">
+              <span class="scenario-icon scenario-icon-risk">!</span>
+              <span><strong>风险扫描</strong><small>提取需要复核的信号</small></span>
+              <span class="scenario-arrow">→</span>
+            </button>
+          </div>
+
+          <div class="suggestion-row">
+            <span class="suggestion-label">试试这样问</span>
+            <div id="suggestion-list" class="suggestion-list">
+              <button type="button" data-prompt="2025 年收入增长最快的业务是什么？请给出计算过程和原文位置。">2025 年收入增长最快的业务是什么？</button>
+              <button type="button" data-prompt="这两份材料的研发费用口径一致吗？请核对单位和会计期间。">两份材料的研发费用口径一致吗？</button>
+              <button type="button" data-prompt="保险条款里哪些情况会导致拒赔？请按条款编号列出。">哪些情况会导致拒赔？</button>
+            </div>
+            <button id="shuffle-suggestions" class="shuffle-button" type="button" aria-label="换一批示例问题">换一批 <span>↻</span></button>
+          </div>
+          <button id="sample-document-button" class="sample-link" type="button"><span>◉</span>先用示例财报体验一次</button>
+        </section>
+
+        <section id="conversation-view" class="conversation-view" aria-live="polite" hidden>
+          <div class="conversation-heading">
+            <div><span class="eyebrow">研究会话</span><h2>证据链回答</h2></div>
+            <button id="new-session-button" class="subtle-button" type="button">新问题</button>
+          </div>
+          <div id="document-context-active" class="document-context active-context" aria-live="polite"></div>
+          <details id="run-plan" class="run-plan">
+            <summary><span class="plan-status-dot"></span><span id="run-plan-title">执行计划</span><span id="run-plan-meta" class="plan-meta">等待开始</span><span class="summary-chevron">⌄</span></summary>
+            <div id="run-plan-steps" class="run-plan-steps"></div>
+          </details>
+          <div id="messages" class="messages"></div>
+          <form id="chat-form-active" class="prompt-composer active-composer" autocomplete="off">
+            <div class="composer-toolbar">
+              <label class="route-control" for="route-select-active"><span class="route-glyph">✦</span><select id="route-select-active" aria-label="选择调度方式"><option value="auto">智能调度</option><option value="planner">规划助手</option><option value="retrieval">检索助手</option><option value="table_analyst">表格分析</option><option value="verifier">引用复核</option></select></label>
+              <span class="toolbar-hint">回答会保留页码和引用</span>
+            </div>
+            <textarea id="query-active" rows="2" placeholder="继续追问这份材料……" aria-label="继续输入研究问题"></textarea>
+            <div class="composer-footer"><div class="composer-tools"><button id="attach-button-active" class="tool-button" type="button"><span>＋</span>添加文档</button><span class="run-status">按 Enter 发送</span></div><button id="submit-button-active" class="submit-button" type="submit"><span>发送</span><kbd>↵</kbd></button></div>
+          </form>
+        </section>
+      </div>
     </section>
   </main>
+
+  <aside id="audit-drawer" class="drawer audit-drawer" aria-labelledby="audit-title" aria-hidden="true" hidden>
+    <div class="drawer-backdrop" data-close-drawer="audit-drawer"></div>
+    <div class="drawer-panel">
+      <header class="drawer-header"><div><span class="eyebrow">可追溯记录</span><h2 id="audit-title">审计记录</h2></div><button class="drawer-close" type="button" data-close-drawer="audit-drawer" aria-label="关闭审计记录">×</button></header>
+      <div id="audit-content" class="drawer-content"><div class="drawer-empty">完成一次研究后，这里会显示 Agent 协作、工具调用、Token 使用和质量门。</div></div>
+    </div>
+  </aside>
+
+  <aside id="evidence-drawer" class="drawer evidence-drawer" aria-labelledby="evidence-title" aria-hidden="true" hidden>
+    <div class="drawer-backdrop" data-close-drawer="evidence-drawer"></div>
+    <div class="drawer-panel">
+      <header class="drawer-header"><div><span class="eyebrow">原文证据</span><h2 id="evidence-title">引用详情</h2></div><button class="drawer-close" type="button" data-close-drawer="evidence-drawer" aria-label="关闭引用详情">×</button></header>
+      <div id="evidence-content" class="drawer-content"><div class="drawer-empty">点击回答中的引用芯片查看页码、表格和原文。</div></div>
+    </div>
+  </aside>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
   <script src="./app.js"></script>
 </body>
 </html>
