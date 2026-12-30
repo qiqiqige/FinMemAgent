@@ -1,0 +1,5 @@
+fingraph-insight-phoenix-1`tarizephoenix/phoenix:latest`tUp 13 minutes`t0.0.0.0:6006->6006/tcp, [::]:6006->6006/tcp
+fingraph-insight-qdrant-1`tqdrant/qdrant:latest`tUp 13 minutes`t0.0.0.0:6333-6334->6333-6334/tcp, [::]:6333-6334->6333-6334/tcp
+fingraph-insight-postgres-1`tpostgres:16`tUp 16 minutes (healthy)`t0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+fingraph-insight-redis-1`tredis:7`tUp 16 minutes (healthy)`t0.0.0.0:6379->6379/tcp, [::]:6379->6379/tcp
+fingraph-insight-backend-1`tfingraph-insight-backend`tUp 20 minutes (healthy)`t0.0.0.0:18000->8000/tcp, [::]:18000->8000/tcp
