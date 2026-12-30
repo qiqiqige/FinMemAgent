@@ -11,7 +11,15 @@ services:
       ENABLE_TELEMETRY: "1"
       PHOENIX_COLLECTOR_ENDPOINT: http://phoenix:6006
     ports: ["${BACKEND_PORT:-18000}:8000"]
-    depends_on: [postgres, redis, qdrant, phoenix]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      phoenix:
+        condition: service_healthy
   postgres:
     image: postgres:16
     environment:
@@ -20,13 +28,28 @@ services:
       POSTGRES_DB: fingraph
     ports: ["5432:5432"]
     volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fingraph -d fingraph"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
   redis:
     image: redis:7
     ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
   qdrant:
     image: qdrant/qdrant:latest
     ports: ["6333:6333", "6334:6334"]
     volumes: ["qdrantdata:/qdrant/storage"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:6333/healthz >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
   phoenix:
     image: arizephoenix/phoenix:latest
     environment:
@@ -36,6 +59,11 @@ services:
     ports: ["6006:6006"]
     volumes: ["phoenixdata:/phoenix"]
     depends_on: [postgres]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:6006/ >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
 volumes:
   pgdata:
   qdrantdata:
