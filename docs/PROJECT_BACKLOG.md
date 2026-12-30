@@ -1,0 +1,71 @@
+# FinGraph Insight 后续待完成清单
+
+这份清单是项目的持续工作边界。每一项工作必须先补充顶层设计、输入输出契约、验收标准和回滚方式，再进入实现。完成后更新状态、提交 SHA、实验结果和已知限制。
+
+## 当前已完成
+
+- [x] 原 FinMemAgent 历史保留在唯一主仓库
+- [x] Agent manifest、类型化 handoff 和 LangGraph 协调层
+- [x] 父子分块、表格块、父块回填、上下文压缩和证据预算
+- [x] PostgreSQL checkpoint、Redis cache、Qdrant 持久化
+- [x] Phoenix/Langfuse OTLP exporter 接口
+- [x] Transformers Qwen3-0.6B 本地服务和 OpenAI-compatible endpoint
+- [x] FastAPI chat、文档上传、trace、模型健康和 Agent invoke API
+- [x] EXP-005 PEFT/TRL LoRA tool-policy smoke
+- [x] Docker Desktop WSL 数据迁移到 E 盘
+- [x] 前端基础上传、chat、引用和服务健康链路
+
+## P0 前端产品重构
+
+- [ ] 以 `docs/frontend_product_redesign.md` 为唯一顶层设计重写首屏和会话流程
+- [ ] 单列对话主布局，文档作为上下文，trace 改为审计抽屉
+- [ ] 空状态增加任务场景卡、示例问题、换一批和示例财报
+- [ ] 输入区增加智能调度下拉、附件入口、停止和重试状态
+- [ ] 执行计划内嵌回答流，支持规划、检索、表格分析、验证和澄清状态
+- [ ] 引用芯片跳转到证据抽屉，展示页码、表格和原文
+- [ ] 前端显式状态机覆盖离线、降级、澄清和失败恢复
+- [ ] 移动端和窄屏验收，消除横向滚动
+- [ ] 前端契约测试和静态可回放 smoke
+
+## P1 数据和检索深度
+
+- [ ] PDF OCR、版面坐标、图片表格和复杂跨页表格解析
+- [ ] embedding 模型、Qdrant collection 生命周期和增量索引
+- [ ] BM25、向量和结构化字段的混合检索调优
+- [ ] 实体、公司、年度、产品和文档版本隔离
+- [ ] 选项级检索的召回回归集和跨文档压力测试
+
+## P1 评测和训练
+
+- [ ] 人工复核集和审计标注流程
+- [ ] 弱标签、训练金标、版本总分锚点分层管理
+- [ ] 引用定位、事实覆盖、单位一致、unsupported claim 和延迟评测
+- [ ] 真实轨迹上的工具选择 SFT
+- [ ] DPO/KTO 偏好训练和 shadow mode
+- [ ] 离线 GRPO，奖励函数必须经过证据质量门
+- [ ] 策略版本、数据版本、奖励版本和 adapter registry
+
+## P1 生产工程
+
+- [ ] 用户认证、workspace 隔离、文档权限和审计日志
+- [ ] Secret Manager、API 限流、请求取消和超时治理
+- [ ] PostgreSQL migration、备份、恢复和数据删除策略
+- [ ] Qdrant/Redis/PostgreSQL 生产连接池和故障注入测试
+- [ ] Phoenix/Langfuse 生产认证、采样和告警
+- [ ] CI、镜像发布、staging、远程 API 配置和回滚脚本
+
+## P2 体验和交付
+
+- [ ] 会话历史、搜索、导出和失败样例回放
+- [ ] 表格单元格高亮、引用复制和页码跳转
+- [ ] 解析进度、索引进度和模型服务状态解释
+- [ ] 多语言文案和无障碍键盘操作
+- [ ] 产品级演示数据和可复现验收脚本
+
+## 不跑偏规则
+
+- [ ] 没有设计文档和验收标准的功能不进入主线
+- [ ] 没有真实数据的训练只允许标记为 smoke 或 dry-run
+- [ ] 不报告未测得的准确率、QPS、P95 或 GPU 部署结果
+- [ ] 主线只合并稳定能力，实验必须独立目录和结果文件
+- [ ] 每次工作结束更新本清单、日报和 PR 描述
