@@ -1,0 +1,13 @@
+experiment: EXP-009-hybrid-retrieval
+parser_version: layout-v1
+channels:
+  bm25: true
+  vector: true
+  structured: true
+fusion:
+  method: rrf
+  rrf_k: 60
+  max_per_doc: 2
+limits:
+  top_k: 4
+  per_channel_k: 8

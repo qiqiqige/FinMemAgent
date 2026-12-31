@@ -1,0 +1,298 @@
+{
+  "dataset_version": "exp009-hybrid-smoke-v1",
+  "source": "synthetic_fixture",
+  "metrics": {
+    "channel_hit_rate": 1.0,
+    "evidence_dedup_rate": 0.6667,
+    "cross_channel_overlap": 2,
+    "structured_filter_precision_smoke": 1.0,
+    "document_coverage_at_k": 2,
+    "option_coverage_at_k": 1.0,
+    "citation_locator_valid_rate": 1.0,
+    "vector_fallback_rate": 1.0,
+    "p95_retrieval_latency_ms": 0.326,
+    "latency_sample_count": 20
+  },
+  "trace": {
+    "request_id": "",
+    "trace_id": "",
+    "query": "哪家公司营业收入更高 乙公司 90 亿元",
+    "filters": {},
+    "channels": {
+      "bm25": {
+        "hit_count": 2,
+        "latency_ms": 0.11,
+        "status": "ok",
+        "evidence_ids": [
+          "d2:e1",
+          "d1:e1"
+        ]
+      },
+      "vector": {
+        "hit_count": 2,
+        "latency_ms": 0.008,
+        "status": "ok",
+        "evidence_ids": [
+          "d2:e1",
+          "d1:e1"
+        ]
+      },
+      "structured": {
+        "hit_count": 2,
+        "latency_ms": 0.088,
+        "status": "ok",
+        "evidence_ids": [
+          "d2:e1",
+          "d1:e1"
+        ]
+      }
+    },
+    "fallbacks": [],
+    "fused_count": 2,
+    "selected_count": 2,
+    "document_coverage": 2
+  },
+  "hits": [
+    {
+      "evidence_id": "d2:e1",
+      "doc_id": "d2",
+      "page": 2,
+      "text": "乙公司 2025年 营业收入 90 亿元",
+      "parent_id": null,
+      "table_id": "t2",
+      "fused_score": 0.04590163934426229,
+      "channel_scores": {
+        "bm25": 1.0,
+        "vector": 1.0,
+        "structured": 1.0
+      },
+      "channels": [
+        "bm25",
+        "vector",
+        "structured"
+      ],
+      "fact_ids": [],
+      "option_keys": [],
+      "citation": {
+        "evidence_id": "d2:e1",
+        "locator": "d2:e1",
+        "doc_id": "d2",
+        "page": 2,
+        "quote": "乙公司 2025年 营业收入 90 亿元"
+      },
+      "metadata": {
+        "company_name": "乙公司",
+        "fiscal_year": 2025,
+        "unit": "亿元",
+        "query_variants": [
+          "营业收入 2025年",
+          "营业收入 2025年",
+          "营业收入 2025年"
+        ],
+        "retrieval_trace": {
+          "request_id": "",
+          "trace_id": "",
+          "query": "营业收入 2025年",
+          "filters": {},
+          "channels": {
+            "bm25": {
+              "hit_count": 2,
+              "latency_ms": 0.044,
+              "status": "ok",
+              "evidence_ids": [
+                "d2:e1",
+                "d1:e1"
+              ]
+            },
+            "vector": {
+              "hit_count": 2,
+              "latency_ms": 0.008,
+              "status": "ok",
+              "evidence_ids": [
+                "d2:e1",
+                "d1:e1"
+              ]
+            },
+            "structured": {
+              "hit_count": 2,
+              "latency_ms": 0.08,
+              "status": "ok",
+              "evidence_ids": [
+                "d2:e1",
+                "d1:e1"
+              ]
+            }
+          },
+          "fallbacks": [],
+          "fused_count": 2,
+          "selected_count": 2,
+          "document_coverage": 2
+        }
+      },
+      "trace": {
+        "request_id": "",
+        "trace_id": "",
+        "query": "营业收入 2025年",
+        "filters": {},
+        "channels": {
+          "bm25": {
+            "hit_count": 2,
+            "latency_ms": 0.044,
+            "status": "ok",
+            "evidence_ids": [
+              "d2:e1",
+              "d1:e1"
+            ]
+          },
+          "vector": {
+            "hit_count": 2,
+            "latency_ms": 0.008,
+            "status": "ok",
+            "evidence_ids": [
+              "d2:e1",
+              "d1:e1"
+            ]
+          },
+          "structured": {
+            "hit_count": 2,
+            "latency_ms": 0.08,
+            "status": "ok",
+            "evidence_ids": [
+              "d2:e1",
+              "d1:e1"
+            ]
+          }
+        },
+        "fallbacks": [],
+        "fused_count": 2,
+        "selected_count": 2,
+        "document_coverage": 2
+      },
+      "support_score": 1.0
+    },
+    {
+      "evidence_id": "d1:e1",
+      "doc_id": "d1",
+      "page": 1,
+      "text": "甲公司 2025年 营业收入 120 亿元",
+      "parent_id": null,
+      "table_id": "t1",
+      "fused_score": 0.04516129032258064,
+      "channel_scores": {
+        "bm25": 1.0,
+        "vector": 0.0,
+        "structured": 1.0
+      },
+      "channels": [
+        "bm25",
+        "vector",
+        "structured"
+      ],
+      "fact_ids": [],
+      "option_keys": [],
+      "citation": {
+        "evidence_id": "d1:e1",
+        "locator": "d1:e1",
+        "doc_id": "d1",
+        "page": 1,
+        "quote": "甲公司 2025年 营业收入 120 亿元"
+      },
+      "metadata": {
+        "company_name": "甲公司",
+        "fiscal_year": 2025,
+        "unit": "亿元",
+        "query_variants": [
+          "营业收入 2025年",
+          "营业收入 2025年",
+          "营业收入 2025年"
+        ],
+        "retrieval_trace": {
+          "request_id": "",
+          "trace_id": "",
+          "query": "营业收入 2025年",
+          "filters": {},
+          "channels": {
+            "bm25": {
+              "hit_count": 2,
+              "latency_ms": 0.044,
+              "status": "ok",
+              "evidence_ids": [
+                "d2:e1",
+                "d1:e1"
+              ]
+            },
+            "vector": {
+              "hit_count": 2,
+              "latency_ms": 0.008,
+              "status": "ok",
+              "evidence_ids": [
+                "d2:e1",
+                "d1:e1"
+              ]
+            },
+            "structured": {
+              "hit_count": 2,
+              "latency_ms": 0.08,
+              "status": "ok",
+              "evidence_ids": [
+                "d2:e1",
+                "d1:e1"
+              ]
+            }
+          },
+          "fallbacks": [],
+          "fused_count": 2,
+          "selected_count": 2,
+          "document_coverage": 2
+        }
+      },
+      "trace": {
+        "request_id": "",
+        "trace_id": "",
+        "query": "营业收入 2025年",
+        "filters": {},
+        "channels": {
+          "bm25": {
+            "hit_count": 2,
+            "latency_ms": 0.044,
+            "status": "ok",
+            "evidence_ids": [
+              "d2:e1",
+              "d1:e1"
+            ]
+          },
+          "vector": {
+            "hit_count": 2,
+            "latency_ms": 0.008,
+            "status": "ok",
+            "evidence_ids": [
+              "d2:e1",
+              "d1:e1"
+            ]
+          },
+          "structured": {
+            "hit_count": 2,
+            "latency_ms": 0.08,
+            "status": "ok",
+            "evidence_ids": [
+              "d2:e1",
+              "d1:e1"
+            ]
+          }
+        },
+        "fallbacks": [],
+        "fused_count": 2,
+        "selected_count": 2,
+        "document_coverage": 2
+      },
+      "support_score": 1.0
+    }
+  ],
+  "accuracy": null,
+  "qps": null,
+  "gpu_deployment": null,
+  "notes": [
+    "Synthetic hybrid retrieval smoke only",
+    "No answer accuracy, production QPS, or GPU deployment result is inferred"
+  ]
+}

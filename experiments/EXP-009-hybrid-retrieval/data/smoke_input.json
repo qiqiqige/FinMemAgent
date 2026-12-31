@@ -1,0 +1,8 @@
+{
+  "dataset_version": "exp009-hybrid-smoke-v1",
+  "source": "synthetic_fixture",
+  "chunks": [
+    {"evidence_id": "d1:e1", "doc_id": "d1", "page": 1, "text": "甲公司 2025年 营业收入 120 亿元", "kind": "table", "table_id": "t1", "metadata": {"company_name": "甲公司", "fiscal_year": 2025, "unit": "亿元"}},
+    {"evidence_id": "d2:e1", "doc_id": "d2", "page": 2, "text": "乙公司 2025年 营业收入 90 亿元", "kind": "table", "table_id": "t2", "metadata": {"company_name": "乙公司", "fiscal_year": 2025, "unit": "亿元"}}
+  ]
+}
