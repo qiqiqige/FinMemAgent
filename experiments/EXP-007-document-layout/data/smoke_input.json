@@ -1,0 +1,47 @@
+{
+  "dataset_version": "exp007-layout-smoke-v1",
+  "source": "synthetic_fixture",
+  "pages": [
+    {
+      "page": 1,
+      "width": 595.0,
+      "height": 842.0,
+      "text_source": "embedded_text",
+      "blocks": [
+        {"kind": "heading", "text": "主要财务数据", "bbox": [48, 48, 250, 72]},
+        {"kind": "table", "text": "单位：亿元", "bbox": [48, 84, 180, 102]},
+        {"kind": "table", "text": "项目 | 2025年 | 2024年", "bbox": [48, 112, 540, 132]},
+        {"kind": "table", "text": "营业收入 | 120 | 100", "bbox": [48, 136, 540, 156]}
+      ]
+    },
+    {
+      "page": 2,
+      "width": 595.0,
+      "height": 842.0,
+      "text_source": "empty",
+      "blocks": [],
+      "ocr_expected": true
+    },
+    {
+      "page": 3,
+      "width": 595.0,
+      "height": 842.0,
+      "text_source": "embedded_text",
+      "blocks": [
+        {"kind": "table", "text": "净利润 | 18 | 15", "bbox": [48, 96, 540, 116]}
+      ],
+      "continuation_of": "table:main-financials"
+    }
+  ],
+  "table": {
+    "table_id": "table:main-financials",
+    "caption": "主要财务数据",
+    "unit": "亿元",
+    "header_rows": [["项目", "2025年", "2024年"]],
+    "rows": [
+      ["营业收入", "120", "100"],
+      ["净利润", "18", "15"]
+    ],
+    "page_spans": [1, 3]
+  }
+}

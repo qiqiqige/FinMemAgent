@@ -8,7 +8,25 @@ from backend.app.document.models import (
     TableBlock,
     TableCell,
 )
+from backend.app.document.layout_schema import (
+    LayoutBBox,
+    LayoutBlock,
+    LayoutDocument,
+    LayoutPage,
+    LayoutParseConfig,
+    OCRPageResult,
+    OCRWord,
+    TableSpanRef,
+)
+from backend.app.document.ocr import CallableOCRAdapter, OCRAdapter, UnavailableOCRAdapter
 from backend.app.document.parser import DocumentParser
+from backend.app.document.pdf_ingest import (
+    DocumentParseError,
+    PdfIngestor,
+    PdfLayoutIngestor,
+    parse_pdf_bytes,
+    parse_pdf_path,
+)
 from backend.app.document.store import DocumentStore
 
 __all__ = [
@@ -20,4 +38,20 @@ __all__ = [
     "TableCell",
     "DocumentParser",
     "DocumentStore",
+    "LayoutBBox",
+    "LayoutBlock",
+    "LayoutDocument",
+    "LayoutPage",
+    "LayoutParseConfig",
+    "OCRAdapter",
+    "OCRPageResult",
+    "OCRWord",
+    "TableSpanRef",
+    "CallableOCRAdapter",
+    "UnavailableOCRAdapter",
+    "DocumentParseError",
+    "PdfIngestor",
+    "PdfLayoutIngestor",
+    "parse_pdf_bytes",
+    "parse_pdf_path",
 ]
