@@ -269,4 +269,3 @@ def as_table_block_payload(table: ReconstructedTable) -> dict[str, Any]:
     payload = table.to_dict()
     payload["continued_from"] = table.continuation_of
     return payload
-

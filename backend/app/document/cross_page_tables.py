@@ -143,5 +143,3 @@ def merge_cross_page_tables(tables: Iterable[ReconstructedTable | Mapping[str, A
 
 
 merge_tables_across_pages = merge_cross_page_tables
-
-
