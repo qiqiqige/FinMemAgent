@@ -31,7 +31,7 @@
 
 - [x] PDF OCR、版面坐标、图片表格和复杂跨页表格解析（EXP-007：布局契约、OCR soft-failure、坐标证据、表格重建和跨页合并已实现）
 - [x] embedding 模型、Qdrant collection 生命周期和增量索引（EXP-008：provider 指纹、manifest、幂等增量 upsert/delete/reconcile/health 已实现）
-- [ ] BM25、向量和结构化字段的混合检索调优
+- [ ] BM25、向量和结构化字段的混合检索调优（设计：`docs/hybrid_retrieval_tuning_design.md`，实现进行中）
 - [ ] 实体、公司、年度、产品和文档版本隔离
 - [ ] 选项级检索的召回回归集和跨文档压力测试
 
@@ -69,3 +69,4 @@
 - [ ] 不报告未测得的准确率、QPS、P95 或 GPU 部署结果
 - [ ] 主线只合并稳定能力，实验必须独立目录和结果文件
 - [ ] 每次工作结束更新本清单、日报和 PR 描述
+
