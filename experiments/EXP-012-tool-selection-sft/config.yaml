@@ -1,0 +1,8 @@
+experiment: EXP-012-tool-selection-sft
+base_model: Qwen/Qwen3-0.6B
+adapter: peft_lora
+mode: dry-run
+max_steps: 1
+evidence_quality_gate: true
+weak_labels_as_training_gold: false
+real_model_call: false

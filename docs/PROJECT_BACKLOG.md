@@ -40,7 +40,7 @@
 - [x] 人工复核集和审计标注流程（EXP-006 已提供审计记录契约和人工复核字段）
 - [x] 弱标签、训练金标、版本总分锚点分层管理（EXP-006 已隔离四类 record_kind）
 - [x] 引用定位、事实覆盖、单位一致、unsupported claim 和延迟评测（EXP-006 已提供无金标质量聚合器）
-- [ ] 真实轨迹上的工具选择 SFT（设计：`docs/tool_selection_sft_design.md`，实现进行中）
+- [x] 真实轨迹上的工具选择 SFT（EXP-012：轨迹 schema、证据门、JSONL 动作数据集、LoRA dry-run 配置和 shadow evaluator 已实现）
 - [ ] DPO/KTO 偏好训练和 shadow mode
 - [ ] 离线 GRPO，奖励函数必须经过证据质量门
 - [ ] 策略版本、数据版本、奖励版本和 adapter registry
@@ -69,4 +69,3 @@
 - [ ] 不报告未测得的准确率、QPS、P95 或 GPU 部署结果
 - [ ] 主线只合并稳定能力，实验必须独立目录和结果文件
 - [ ] 每次工作结束更新本清单、日报和 PR 描述
-

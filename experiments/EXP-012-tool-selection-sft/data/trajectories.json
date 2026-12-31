@@ -1,0 +1,82 @@
+[
+  {
+    "trajectory_id": "trajectory-good",
+    "question_hash": "question-good",
+    "dataset_version": "exp012-smoke-v1",
+    "source": "human_review",
+    "eligibility": "training_gold",
+    "is_training_gold": true,
+    "actions": [
+      {
+        "trace_id": "trace-good",
+        "thread_id": "thread-good",
+        "step_id": "step-1",
+        "agent_role": "retrieval",
+        "action_type": "search_bm25",
+        "tool_name": "search_bm25",
+        "arguments": {"query": "营业收入", "top_k": 8},
+        "evidence_ids": ["doc-a:e1"],
+        "token_budget_before": 4000,
+        "token_budget_after": 3600,
+        "result_status": "succeeded"
+      },
+      {
+        "trace_id": "trace-good",
+        "thread_id": "thread-good",
+        "step_id": "step-2",
+        "agent_role": "verifier",
+        "action_type": "stop",
+        "evidence_ids": ["doc-a:e1"],
+        "result_status": "succeeded",
+        "evidence_quality_gate": true,
+        "citation_locator_valid_rate": 1.0,
+        "citation_support_rate": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "scope_leak_rate": 0.0,
+        "stop_reason": "evidence_verified"
+      }
+    ],
+    "citation_locator_valid_rate": 1.0,
+    "citation_support_rate": 1.0,
+    "unsupported_claim_rate": 0.0,
+    "scope_leak_rate": 0.0,
+    "tool_success_rate": 1.0
+  },
+  {
+    "trajectory_id": "trajectory-live",
+    "question_hash": "question-live",
+    "dataset_version": "exp012-smoke-v1",
+    "source": "live_trace",
+    "eligibility": "training_candidate",
+    "is_training_gold": false,
+    "actions": [
+      {
+        "trace_id": "trace-live",
+        "thread_id": "thread-live",
+        "step_id": "step-1",
+        "agent_role": "retrieval",
+        "action_type": "search_structured",
+        "tool_name": "search_structured",
+        "arguments": {"company": "甲公司", "year": "2025"},
+        "evidence_ids": ["doc-b:e2"],
+        "token_budget_before": 4000,
+        "token_budget_after": 3500,
+        "result_status": "succeeded"
+      }
+    ],
+    "citation_locator_valid_rate": 1.0,
+    "citation_support_rate": 1.0,
+    "unsupported_claim_rate": 0.0,
+    "scope_leak_rate": 0.0,
+    "tool_success_rate": 1.0
+  },
+  {
+    "trajectory_id": "trajectory-weak",
+    "question_hash": "question-weak",
+    "dataset_version": "exp012-smoke-v1",
+    "source": "weak_label",
+    "eligibility": "analysis_only",
+    "is_training_gold": false,
+    "actions": []
+  }
+]

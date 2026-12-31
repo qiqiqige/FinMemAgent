@@ -1,0 +1,49 @@
+{
+  "dataset_version": "exp012-tool-selection-sft-v1",
+  "source": "synthetic_fixture",
+  "validation": {
+    "record_count": 3,
+    "valid_count": 2,
+    "eligible_count": 2,
+    "training_gold_count": 1,
+    "weak_label_rejected": true
+  },
+  "dataset": {
+    "dataset_version": "exp012-tool-action-sft-v1",
+    "example_count": 3,
+    "source_counts": {
+      "human_review": 1,
+      "live_trace": 1
+    },
+    "trajectory_count": 2,
+    "gold_example_count": 2
+  },
+  "shadow": {
+    "trajectory_count": 2,
+    "action_count": 3,
+    "valid_action_rate": 1.0,
+    "stop_correctness": 0.5,
+    "citation_gate_pass_rate": 1.0,
+    "token_gate_pass_rate": 1.0,
+    "scope_gate_pass_rate": 1.0
+  },
+  "dry_run": {
+    "mode": "dry-run",
+    "base_model": "Qwen/Qwen3-0.6B",
+    "output_dir": "experiments/EXP-012-tool-selection-sft/checkpoints",
+    "max_steps": 1,
+    "learning_rate": 0.0001,
+    "target": "tool_selection_and_stop_policy",
+    "adapter": "peft_lora",
+    "evidence_quality_gate": true,
+    "real_model_call": false
+  },
+  "accuracy": null,
+  "qps": null,
+  "gpu_deployment": null,
+  "notes": [
+    "Synthetic trajectory smoke only",
+    "No final answer training or real model call was executed",
+    "Weak labels remain analysis-only"
+  ]
+}
