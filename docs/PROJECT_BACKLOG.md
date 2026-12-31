@@ -37,9 +37,9 @@
 
 ## P1 评测和训练
 
-- [ ] 人工复核集和审计标注流程
-- [ ] 弱标签、训练金标、版本总分锚点分层管理
-- [ ] 引用定位、事实覆盖、单位一致、unsupported claim 和延迟评测
+- [ ] 人工复核集和审计标注流程（设计见 `docs/evaluation_review_loop_design.md`）
+- [ ] 弱标签、训练金标、版本总分锚点分层管理（设计见 `docs/evaluation_review_loop_design.md`）
+- [ ] 引用定位、事实覆盖、单位一致、unsupported claim 和延迟评测（设计见 `docs/evaluation_review_loop_design.md`）
 - [ ] 真实轨迹上的工具选择 SFT
 - [ ] DPO/KTO 偏好训练和 shadow mode
 - [ ] 离线 GRPO，奖励函数必须经过证据质量门
