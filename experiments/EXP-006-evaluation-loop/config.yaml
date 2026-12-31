@@ -1,0 +1,18 @@
+experiment_id: EXP-006-evaluation-loop
+dataset_version: exp006-smoke-v1
+input: data/smoke_records.jsonl
+output: results/smoke-report.json
+weak_labels_as_training_gold: false
+official_anchor_as_question_gold: false
+metrics:
+  - table_structure_completeness
+  - citation_locator_validity
+  - citation_support_rate
+  - cross_document_coverage
+  - fact_coverage
+  - unsupported_claim_rate
+  - unit_consistency_rate
+  - tool_success_rate
+  - tokens_per_query
+  - p95_latency_ms
+  - clarification_correctness

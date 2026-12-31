@@ -1,0 +1,199 @@
+{
+  "dataset_version": "exp006-smoke-v1",
+  "input_hash": "7e71db17cf408fd8369f1f1200ca199d695cbfcfe6266ef7034a9154b15523e4",
+  "config": {
+    "input": "experiments\\EXP-006-evaluation-loop\\data\\smoke_records.jsonl",
+    "record_count": 4
+  },
+  "record_count": 4,
+  "source_breakdown": {
+    "public_dataset": 1,
+    "deepseek_review": 1,
+    "official_score": 1,
+    "human_review": 1
+  },
+  "record_kind_breakdown": {
+    "raw_question": 1,
+    "weak_label": 1,
+    "official_anchor": 1,
+    "human_review": 1
+  },
+  "training_eligibility": {
+    "evaluation_only": 1,
+    "preference_candidate": 1,
+    "aggregate_only": 1,
+    "training_gold": 1
+  },
+  "metrics": {
+    "table_structure_completeness": {
+      "value": 1.0,
+      "sample_count": 4,
+      "eligible_count": 2,
+      "excluded_count": 2,
+      "limitations": []
+    },
+    "citation_locator_validity": {
+      "value": 1.0,
+      "sample_count": 4,
+      "eligible_count": 2,
+      "excluded_count": 0,
+      "limitations": [],
+      "valid_citations": 2,
+      "total_citations": 2
+    },
+    "citation_support_rate": {
+      "value": 1.0,
+      "sample_count": 4,
+      "eligible_count": 2,
+      "excluded_count": 0,
+      "limitations": [],
+      "supported_citations": 2,
+      "total_citations": 2,
+      "threshold": 0.5
+    },
+    "cross_document_coverage": {
+      "value": 0.333333,
+      "sample_count": 4,
+      "eligible_count": 3,
+      "excluded_count": 1,
+      "limitations": []
+    },
+    "fact_coverage": {
+      "value": 1.0,
+      "sample_count": 4,
+      "eligible_count": 2,
+      "excluded_count": 2,
+      "limitations": []
+    },
+    "unsupported_claim_rate": {
+      "value": 0.0,
+      "sample_count": 4,
+      "eligible_count": 2,
+      "excluded_count": 0,
+      "limitations": [],
+      "unsupported_claims": 0.0,
+      "total_claims": 2
+    },
+    "unit_consistency_rate": {
+      "value": 1.0,
+      "sample_count": 4,
+      "eligible_count": 2,
+      "excluded_count": 2,
+      "limitations": []
+    },
+    "tool_success_rate": {
+      "value": 1.0,
+      "sample_count": 4,
+      "eligible_count": 5,
+      "excluded_count": 0,
+      "limitations": [],
+      "successful_calls": 5,
+      "total_calls": 5
+    },
+    "tokens_per_query": {
+      "value": 200.0,
+      "sample_count": 4,
+      "eligible_count": 4,
+      "excluded_count": 0,
+      "limitations": [],
+      "total_tokens": 800.0
+    },
+    "p95_latency_ms": {
+      "value": 793.0,
+      "sample_count": 4,
+      "eligible_count": 4,
+      "excluded_count": 0,
+      "limitations": [
+        "p95 uses linear interpolation over fewer than 20 observations"
+      ],
+      "observations": [
+        0.0,
+        0.0,
+        640.0,
+        820.0
+      ],
+      "small_sample": true
+    },
+    "clarification_correctness": {
+      "value": 1.0,
+      "sample_count": 4,
+      "eligible_count": 1,
+      "excluded_count": 3,
+      "limitations": []
+    }
+  },
+  "accuracy": {
+    "accuracy": 1.0,
+    "correct": 1,
+    "total": 1,
+    "accuracy_eligible_count": 1,
+    "excluded_count": 3,
+    "excluded_records": [
+      {
+        "qid": "raw-001",
+        "record_kind": "raw_question",
+        "reason": "requires human_review and is_training_gold with gold_answer"
+      },
+      {
+        "qid": "weak-001",
+        "record_kind": "weak_label",
+        "reason": "requires human_review and is_training_gold with gold_answer"
+      },
+      {
+        "qid": "official-v1",
+        "record_kind": "official_anchor",
+        "reason": "requires human_review and is_training_gold with gold_answer"
+      }
+    ],
+    "errors": [],
+    "limitations": []
+  },
+  "accuracy_eligible_count": 1,
+  "excluded_records": [
+    {
+      "qid": "raw-001",
+      "record_kind": "raw_question",
+      "reason": "requires human_review and is_training_gold with gold_answer"
+    },
+    {
+      "qid": "weak-001",
+      "record_kind": "weak_label",
+      "reason": "requires human_review and is_training_gold with gold_answer"
+    },
+    {
+      "qid": "official-v1",
+      "record_kind": "official_anchor",
+      "reason": "requires human_review and is_training_gold with gold_answer"
+    }
+  ],
+  "limitations": [
+    "p95_latency_ms: p95 uses linear interpolation over fewer than 20 observations"
+  ],
+  "source_manifest": {
+    "records": 4,
+    "record_kind": {
+      "raw_question": 1,
+      "weak_label": 1,
+      "official_anchor": 1,
+      "human_review": 1
+    },
+    "source": {
+      "public_dataset": 1,
+      "deepseek_review": 1,
+      "official_score": 1,
+      "human_review": 1
+    },
+    "eligibility": {
+      "evaluation_only": 1,
+      "preference_candidate": 1,
+      "aggregate_only": 1,
+      "training_gold": 1
+    },
+    "accuracy_eligible_count": 1,
+    "training_eligible_count": 1,
+    "dataset_version": "exp006-smoke-v1",
+    "input_hash": "04f914c25e4115a88f190ec189e50f4ac8ffc9cd9f120e63f27894c3882ec583",
+    "path": "experiments\\EXP-006-evaluation-loop\\data\\smoke_records.jsonl",
+    "file_hash": "7e71db17cf408fd8369f1f1200ca199d695cbfcfe6266ef7034a9154b15523e4"
+  }
+}
