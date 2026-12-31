@@ -1,0 +1,52 @@
+{
+  "dataset_version": "exp010-scope-smoke-v1",
+  "source": "synthetic_fixture",
+  "metrics": {
+    "scope_match_rate": 0.3333,
+    "cross_scope_leak_rate": 0.0,
+    "ambiguous_query_clarification_rate": 0.0,
+    "version_isolation_rate": 1.0,
+    "scope_metadata_completeness": 1.0,
+    "citation_scope_valid_rate": 1.0,
+    "parent_scope_compatible": 1.0,
+    "cross_scope_parent_blocked": 1.0
+  },
+  "selected_evidence_ids": [
+    "doc-a:e1"
+  ],
+  "clarification_required": false,
+  "trace": [
+    {
+      "scope_key": "",
+      "allowed": true,
+      "reason": "scope_match",
+      "mismatched_fields": [],
+      "ambiguous_fields": []
+    },
+    {
+      "scope_key": "",
+      "allowed": false,
+      "reason": "scope_mismatch",
+      "mismatched_fields": [
+        "company_name"
+      ],
+      "ambiguous_fields": []
+    },
+    {
+      "scope_key": "",
+      "allowed": false,
+      "reason": "scope_mismatch",
+      "mismatched_fields": [
+        "fiscal_year"
+      ],
+      "ambiguous_fields": []
+    }
+  ],
+  "accuracy": null,
+  "qps": null,
+  "gpu_deployment": null,
+  "notes": [
+    "Synthetic scope smoke only",
+    "No answer accuracy, QPS, or GPU deployment result is inferred"
+  ]
+}

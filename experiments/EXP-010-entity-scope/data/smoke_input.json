@@ -1,0 +1,9 @@
+{
+  "dataset_version": "exp010-scope-smoke-v1",
+  "source": "synthetic_fixture",
+  "candidates": [
+    {"evidence_id": "doc-a:e1", "doc_id": "doc-a", "page": 1, "text": "甲公司 2025 营业收入 120 亿元", "metadata": {"company_name": "甲公司", "fiscal_year": "2025", "document_version": "v1"}},
+    {"evidence_id": "doc-b:e1", "doc_id": "doc-b", "page": 1, "text": "乙公司 2025 营业收入 90 亿元", "metadata": {"company_name": "乙公司", "fiscal_year": "2025", "document_version": "v1"}},
+    {"evidence_id": "doc-a-v2:e1", "doc_id": "doc-a-v2", "page": 1, "text": "甲公司 2024 营业收入 100 亿元", "metadata": {"company_name": "甲公司", "fiscal_year": "2024", "document_version": "v2"}}
+  ]
+}

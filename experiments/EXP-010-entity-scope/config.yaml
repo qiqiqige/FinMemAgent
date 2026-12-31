@@ -1,0 +1,5 @@
+experiment: EXP-010-entity-scope
+normalizer: deterministic
+allow_unknown: false
+max_candidates: 32
+source: synthetic_fixture
