@@ -1,0 +1,9 @@
+{
+  "dataset_version": "exp008-index-smoke-v1",
+  "source": "synthetic_fixture",
+  "documents": [
+    {"doc_id": "doc-a", "content_hash": "hash-a", "chunks": 2},
+    {"doc_id": "doc-b", "content_hash": "hash-b", "chunks": 1}
+  ],
+  "operations": ["plan", "upsert", "repeat", "replace", "delete", "health"]
+}

@@ -1,0 +1,66 @@
+{
+  "dataset_version": "exp008-index-smoke-v1",
+  "source": "synthetic_fixture",
+  "metrics": {
+    "provider_fingerprint_stable": 1.0,
+    "embedding_dimension_consistency": 1.0,
+    "collection_schema_available": 1.0,
+    "lifecycle_api_complete": 1.0,
+    "idempotent_skip_rate": 1.0,
+    "incremental_replace_count": 2,
+    "stale_point_count": 0,
+    "embedding_failure_rate": 0.0
+  },
+  "provider": {
+    "available": true,
+    "fingerprint": "d2e3a258b13b40715ccb4cc4",
+    "dimensions": 16,
+    "stable": true,
+    "dimension_consistent": true
+  },
+  "collection": {
+    "available": true,
+    "fingerprint": "eb1c2bbf7d80becde2ba",
+    "dimensions": 16,
+    "methods": [
+      "delete_document",
+      "ensure_collection",
+      "health",
+      "plan_index",
+      "reconcile",
+      "upsert_incremental"
+    ]
+  },
+  "lifecycle_smoke": {
+    "first_status": "succeeded",
+    "repeat_status": "skipped_unchanged",
+    "changed_status": "succeeded",
+    "health_status": "reachable",
+    "idempotent_skip_rate": 1.0,
+    "incremental_replace_count": 2,
+    "stale_point_count": 0,
+    "embedding_failure_rate": 0.0
+  },
+  "module_checks": {
+    "backend.app.retrieval.embedding_provider": {
+      "available": true,
+      "detail": "available"
+    },
+    "backend.app.retrieval.index_manifest": {
+      "available": true,
+      "detail": "available"
+    },
+    "backend.app.retrieval.qdrant_lifecycle": {
+      "available": true,
+      "detail": "available"
+    }
+  },
+  "accuracy": null,
+  "qps": null,
+  "gpu_deployment": null,
+  "notes": [
+    "Synthetic contract smoke only",
+    "Lifecycle counts use the deterministic in-memory Qdrant fake defined by this smoke script",
+    "No retrieval accuracy, QPS, or GPU deployment result is inferred"
+  ]
+}

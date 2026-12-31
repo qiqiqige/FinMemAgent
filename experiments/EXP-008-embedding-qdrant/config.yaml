@@ -1,0 +1,12 @@
+experiment: EXP-008-embedding-qdrant
+provider: deterministic
+embedding:
+  dimensions: 16
+  distance: cosine
+  model_revision: smoke-v1
+collection:
+  index_version: v1
+  payload_schema_version: v1
+limits:
+  batch_size: 32
+  max_chunks_per_document: 10000
