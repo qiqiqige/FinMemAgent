@@ -33,7 +33,7 @@
 - [x] embedding 模型、Qdrant collection 生命周期和增量索引（EXP-008：provider 指纹、manifest、幂等增量 upsert/delete/reconcile/health 已实现）
 - [x] BM25、向量和结构化字段的混合检索调优（EXP-009：三通道契约、RRF 融合、过滤、去重、多样性和向量回退已实现）
 - [x] 实体、公司、年度、产品和文档版本隔离（EXP-010：scope 契约、规范化、过滤守卫、澄清和父块/表格隔离已实现）
-- [ ] 选项级检索的召回回归集和跨文档压力测试（设计：`docs/option_crossdoc_regression_design.md`，实现进行中）
+- [x] 选项级检索的召回回归集和跨文档压力测试（EXP-011：独立 option query、coverage、shared evidence、scope/fallback trace 和跨文档 smoke 已实现）
 
 ## P1 评测和训练
 
@@ -69,4 +69,3 @@
 - [ ] 不报告未测得的准确率、QPS、P95 或 GPU 部署结果
 - [ ] 主线只合并稳定能力，实验必须独立目录和结果文件
 - [ ] 每次工作结束更新本清单、日报和 PR 描述
-

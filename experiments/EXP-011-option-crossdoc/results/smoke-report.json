@@ -1,0 +1,144 @@
+{
+  "dataset_version": "exp011-option-smoke-v1",
+  "source": "synthetic_fixture",
+  "metrics": {
+    "option_coverage_at_k": 0.6667,
+    "missing_option_rate": 0.3333,
+    "cross_document_coverage_at_k": 3,
+    "option_evidence_overlap": 1,
+    "distractor_contamination_rate": 0.0,
+    "citation_locator_valid_rate": 1.0,
+    "scope_leak_rate": 0.0,
+    "scope_rejected_count": 0,
+    "vector_fallback_rate": 1.0,
+    "p95_option_latency_ms": 0.361,
+    "latency_sample_count": 20
+  },
+  "option_keys": [
+    "A",
+    "B",
+    "C"
+  ],
+  "covered_options": [
+    "A",
+    "B"
+  ],
+  "missing_options": [
+    "C"
+  ],
+  "evidence_ids": [
+    "A:e1",
+    "shared:e1",
+    "B:e1"
+  ],
+  "trace": {
+    "A": {
+      "option_key": "A",
+      "query_variants": [
+        "根据两份材料判断下列说法 营业收入增长",
+        "营业收入增长"
+      ],
+      "status": "ok",
+      "fallbacks": [],
+      "scope": {
+        "clarification_required": false,
+        "reason": "",
+        "trace": [
+          {
+            "scope_key": "",
+            "allowed": true,
+            "reason": "scope_match",
+            "mismatched_fields": [],
+            "ambiguous_fields": []
+          },
+          {
+            "scope_key": "",
+            "allowed": true,
+            "reason": "scope_match_with_unknown",
+            "mismatched_fields": [],
+            "ambiguous_fields": [
+              "company_name",
+              "fiscal_year"
+            ]
+          }
+        ]
+      },
+      "scope_rejected_count": 0,
+      "hit_count": 2,
+      "doc_ids": [
+        "doc-a",
+        "doc-shared"
+      ],
+      "latency_ms": 0.103,
+      "hybrid_trace": {
+        "fallbacks": []
+      }
+    },
+    "B": {
+      "option_key": "B",
+      "query_variants": [
+        "根据两份材料判断下列说法 净利润增长",
+        "净利润增长"
+      ],
+      "status": "ok",
+      "fallbacks": [],
+      "scope": {
+        "clarification_required": false,
+        "reason": "",
+        "trace": [
+          {
+            "scope_key": "",
+            "allowed": true,
+            "reason": "scope_match",
+            "mismatched_fields": [],
+            "ambiguous_fields": []
+          },
+          {
+            "scope_key": "",
+            "allowed": true,
+            "reason": "scope_match_with_unknown",
+            "mismatched_fields": [],
+            "ambiguous_fields": [
+              "company_name",
+              "fiscal_year"
+            ]
+          }
+        ]
+      },
+      "scope_rejected_count": 0,
+      "hit_count": 2,
+      "doc_ids": [
+        "doc-b",
+        "doc-shared"
+      ],
+      "latency_ms": 0.102,
+      "hybrid_trace": {
+        "fallbacks": []
+      }
+    },
+    "C": {
+      "option_key": "C",
+      "query_variants": [
+        "根据两份材料判断下列说法 资产翻倍",
+        "资产翻倍"
+      ],
+      "status": "ok",
+      "fallbacks": [],
+      "scope": {},
+      "scope_rejected_count": 0,
+      "hit_count": 0,
+      "doc_ids": [],
+      "latency_ms": 0.004,
+      "hybrid_trace": {
+        "fallbacks": []
+      }
+    }
+  },
+  "accuracy": null,
+  "qps": null,
+  "gpu_deployment": null,
+  "notes": [
+    "Synthetic option retrieval smoke only",
+    "No answer accuracy, official score inference, QPS, or GPU deployment result is inferred"
+  ]
+}

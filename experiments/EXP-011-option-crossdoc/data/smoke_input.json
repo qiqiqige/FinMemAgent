@@ -1,0 +1,12 @@
+{
+  "dataset_version": "exp011-option-smoke-v1",
+  "source": "synthetic_fixture",
+  "question_id": "exp011-q1",
+  "question": "根据两份材料判断下列说法",
+  "options": {
+    "A": "营业收入增长",
+    "B": "净利润增长",
+    "C": "资产翻倍"
+  },
+  "doc_ids": ["doc-a", "doc-b"]
+}

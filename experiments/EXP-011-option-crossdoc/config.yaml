@@ -1,0 +1,4 @@
+experiment: EXP-011-option-crossdoc
+source: synthetic_fixture
+options: 3
+latency_samples: 20
