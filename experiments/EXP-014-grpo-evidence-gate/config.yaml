@@ -1,0 +1,9 @@
+experiment: EXP-014-grpo-evidence-gate
+base_model: Qwen/Qwen3-0.6B
+policy_version: exp014-rule-offline-grpo-v1
+data_version: exp014-grpo-fixture-v1
+reward_version: evidence-gate-reward-v1
+max_token_budget: 1000
+evidence_quality_gate: true
+real_model_call: false
+real_grpo_update: false

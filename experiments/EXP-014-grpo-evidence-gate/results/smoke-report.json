@@ -1,0 +1,192 @@
+{
+  "group_count": 5,
+  "trajectory_count": 9,
+  "eligible_trajectory_count": 6,
+  "gate_reject_count": 4,
+  "gate_reject_rate": 0.6666666666666666,
+  "unsupported_claim_reject_rate": 0.16666666666666666,
+  "scope_leak_reject_rate": 0.16666666666666666,
+  "mean_reward": 5.69125,
+  "advantage_sum": -4.0,
+  "clarification_reward": 1.0,
+  "duplicate_action_penalty": 0.14285714285714285,
+  "policy_version": "exp014-rule-offline-grpo-v1",
+  "data_version": "exp014-grpo-fixture-v1",
+  "reward_version": "evidence-gate-reward-v1",
+  "real_model_call": false,
+  "real_grpo_update": false,
+  "evaluations": [
+    {
+      "group_id": "17bb8aae7b87be3e",
+      "trace_id": "trace-budget-001",
+      "prompt_hash": "prompt-budget-001",
+      "scope_key": "acme|2022|annual-report|v1",
+      "reward": -1000000.0,
+      "advantage": -1.0,
+      "gate_pass": false,
+      "gate_reasons": [
+        "token_budget_exceeded"
+      ],
+      "clarification_reward": 0.0,
+      "duplicate_action_penalty": 0.14285714285714285,
+      "unsupported_claim_rate": 0.0,
+      "scope_leak_rate": 0.0,
+      "evidence_ids": [
+        "acme-2022:p15:e3"
+      ],
+      "policy_version": "exp014-rule-offline-grpo-v1",
+      "data_version": "exp014-grpo-fixture-v1",
+      "reward_version": "evidence-gate-reward-v1"
+    },
+    {
+      "group_id": "0c5ec784ffe6b3e8",
+      "trace_id": "trace-unsupported-001",
+      "prompt_hash": "prompt-claims-001",
+      "scope_key": "acme|2023|annual-report|v1",
+      "reward": -1000000.0,
+      "advantage": -1.0,
+      "gate_pass": false,
+      "gate_reasons": [
+        "unsupported_claim"
+      ],
+      "clarification_reward": 0.0,
+      "duplicate_action_penalty": 0.0,
+      "unsupported_claim_rate": 1.0,
+      "scope_leak_rate": 0.0,
+      "evidence_ids": [
+        "acme-2023:p5:e1"
+      ],
+      "policy_version": "exp014-rule-offline-grpo-v1",
+      "data_version": "exp014-grpo-fixture-v1",
+      "reward_version": "evidence-gate-reward-v1"
+    },
+    {
+      "group_id": "5e4857a240487f66",
+      "trace_id": "trace-clarify-001",
+      "prompt_hash": "prompt-clarify-001",
+      "scope_key": "acme|unknown|annual-report|v1",
+      "reward": 4.4075,
+      "advantage": 0.0,
+      "gate_pass": true,
+      "gate_reasons": [],
+      "clarification_reward": 1.0,
+      "duplicate_action_penalty": 0.0,
+      "unsupported_claim_rate": 0.0,
+      "scope_leak_rate": 0.0,
+      "evidence_ids": [],
+      "policy_version": "exp014-rule-offline-grpo-v1",
+      "data_version": "exp014-grpo-fixture-v1",
+      "reward_version": "evidence-gate-reward-v1"
+    },
+    {
+      "group_id": "eb68fe877f3d7d2b",
+      "trace_id": "trace-citation-bad-001",
+      "prompt_hash": "prompt-revenue-001",
+      "scope_key": "acme|2024|annual-report|v1",
+      "reward": -1000000.0,
+      "advantage": -1.0,
+      "gate_pass": false,
+      "gate_reasons": [
+        "citation_locator_invalid",
+        "citation_support_insufficient"
+      ],
+      "clarification_reward": 0.0,
+      "duplicate_action_penalty": 0.0,
+      "unsupported_claim_rate": 0.0,
+      "scope_leak_rate": 0.0,
+      "evidence_ids": [
+        "acme-2024:p12:e4"
+      ],
+      "policy_version": "exp014-rule-offline-grpo-v1",
+      "data_version": "exp014-grpo-fixture-v1",
+      "reward_version": "evidence-gate-reward-v1"
+    },
+    {
+      "group_id": "eb68fe877f3d7d2b",
+      "trace_id": "trace-good-001",
+      "prompt_hash": "prompt-revenue-001",
+      "scope_key": "acme|2024|annual-report|v1",
+      "reward": 6.975,
+      "advantage": 0.0,
+      "gate_pass": true,
+      "gate_reasons": [],
+      "clarification_reward": 0.0,
+      "duplicate_action_penalty": 0.0,
+      "unsupported_claim_rate": 0.0,
+      "scope_leak_rate": 0.0,
+      "evidence_ids": [
+        "acme-2024:p12:e4"
+      ],
+      "policy_version": "exp014-rule-offline-grpo-v1",
+      "data_version": "exp014-grpo-fixture-v1",
+      "reward_version": "evidence-gate-reward-v1"
+    },
+    {
+      "group_id": "3088b615ef2ebb78",
+      "trace_id": "trace-scope-leak-001",
+      "prompt_hash": "prompt-scope-001",
+      "scope_key": "acme|2024|annual-report|v1",
+      "reward": -1000000.0,
+      "advantage": -1.0,
+      "gate_pass": false,
+      "gate_reasons": [
+        "scope_leak"
+      ],
+      "clarification_reward": 0.0,
+      "duplicate_action_penalty": 0.0,
+      "unsupported_claim_rate": 0.0,
+      "scope_leak_rate": 1.0,
+      "evidence_ids": [
+        "otherco-2024:p8:e2"
+      ],
+      "policy_version": "exp014-rule-offline-grpo-v1",
+      "data_version": "exp014-grpo-fixture-v1",
+      "reward_version": "evidence-gate-reward-v1"
+    }
+  ],
+  "rejected_input_count": 3,
+  "rejected_input_reasons": {
+    "weak_label": 1,
+    "mixed_scope": 2
+  },
+  "source": "synthetic_fixture",
+  "group_builder": {
+    "input_count": 9,
+    "trajectory_count": 9,
+    "group_count": 5,
+    "eligible_trajectory_count": 6,
+    "rejected_count": 3,
+    "mixed_scope_rejected": 2,
+    "weak_label_rejected": 1,
+    "duplicate_rejected": 0,
+    "reason_counts": {
+      "weak_label": 1,
+      "mixed_scope": 2
+    },
+    "data_version": "exp014-grpo-fixture-v1"
+  },
+  "reward_registry": {
+    "reward_id": "evidence-gate-reward-v1",
+    "reward_fingerprint": "ef3ecd95605568399788dfb6a3e5eaacfa153c1137a05ad30f0495b7f1f4eabf",
+    "record_fingerprint": "ef3ecd95605568399788dfb6a3e5eaacfa153c1137a05ad30f0495b7f1f4eabf",
+    "active_reward_id": "evidence-gate-reward-v1",
+    "records_count": 1,
+    "config_fingerprint": "eb8f1dba3f5920ca3af3f28af3189f164d1bdc84aa26df0d7ac34080a0e981cf"
+  },
+  "dry_run": {
+    "mode": "offline-smoke",
+    "base_model": "Qwen/Qwen3-0.6B",
+    "evidence_quality_gate": true,
+    "real_model_call": false,
+    "real_grpo_update": false
+  },
+  "accuracy": null,
+  "qps": null,
+  "p95_latency_ms": null,
+  "gpu_deployment": null,
+  "notes": [
+    "Synthetic offline trajectory smoke only",
+    "Hard evidence gates reject unsupported claim, scope leak, invalid citation and token overflow",
+    "No GRPO weight update or real model call was executed"
+  ]
+}
