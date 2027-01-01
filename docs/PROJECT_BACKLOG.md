@@ -50,7 +50,7 @@
 - [x] 用户认证、workspace 隔离、文档权限和审计日志（EXP-016：Principal、workspace ACL、dev/OIDC token boundary、FastAPI dependency 和 append-only audit log 已实现）
 - [x] Secret Manager、API 限流、请求取消和超时治理（EXP-017：SecretProvider/redaction、token bucket、RequestContext、deadline、timeout/retry 已实现）
 - [x] PostgreSQL migration、备份、恢复和数据删除策略（EXP-018：migration planner、backup/restore preflight、tombstone、retention、legal hold 和 workspace isolation 已实现）
-- [ ] Qdrant/Redis/PostgreSQL 生产连接池和故障注入测试
+- [ ] Qdrant/Redis/PostgreSQL 生产连接池和故障注入测试（设计：docs/infra_pools_fault_injection_design.md，实现进行中）
 - [ ] Phoenix/Langfuse 生产认证、采样和告警
 - [ ] CI、镜像发布、staging、远程 API 配置和回滚脚本
 
