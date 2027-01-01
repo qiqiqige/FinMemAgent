@@ -42,7 +42,7 @@
 - [x] 引用定位、事实覆盖、单位一致、unsupported claim 和延迟评测（EXP-006 已提供无金标质量聚合器）
 - [x] 真实轨迹上的工具选择 SFT（EXP-012：轨迹 schema、证据门、JSONL 动作数据集、LoRA dry-run 配置和 shadow evaluator 已实现）
 - [x] DPO/KTO 偏好训练和 shadow mode（EXP-013：偏好契约、chosen/rejected 证据门、DPO/KTO JSONL、policy registry 和离线 shadow 已实现）
-- [ ] 离线 GRPO，奖励函数必须经过证据质量门（设计：docs/offline_grpo_evidence_gate_design.md，实现进行中）
+- [x] 离线 GRPO，奖励函数必须经过证据质量门（EXP-014：group 对齐、evidence hard gate、可解释 reward、advantage smoke、registry 和 replay 已实现）
 - [ ] 策略版本、数据版本、奖励版本和 adapter registry
 
 ## P1 生产工程
