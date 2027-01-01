@@ -1,0 +1,7 @@
+experiment: EXP-016-auth-workspace-audit
+auth_mode: dev
+auth_enforcement: true
+dev_token_provider: true
+audit_append_only: true
+cross_workspace_deny: true
+real_model_call: false

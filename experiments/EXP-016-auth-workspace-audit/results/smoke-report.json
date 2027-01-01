@@ -1,0 +1,84 @@
+{
+  "case_count": 6,
+  "auth_allow_rate": 0.5,
+  "auth_expectation_match_rate": 1.0,
+  "workspace_isolation_rate": 1.0,
+  "access_expectation_match_rate": 1.0,
+  "acl_deny_rate": 0.6666666666666666,
+  "audit_append_rate": 1.0,
+  "cross_workspace_leak_rate": 0.0,
+  "production_token_reject_rate": 1.0,
+  "audit_event_count": 6,
+  "results": [
+    {
+      "case_id": "admin-read-own-workspace",
+      "auth_allowed": true,
+      "access_allowed": true,
+      "expected_auth": true,
+      "expected_access": true,
+      "auth_reason": "",
+      "access_reason": "allowed",
+      "audit_event_id": "26a006faca864b97a7dfc9b1f5a64c17"
+    },
+    {
+      "case_id": "member-read-own-document",
+      "auth_allowed": true,
+      "access_allowed": true,
+      "expected_auth": true,
+      "expected_access": true,
+      "auth_reason": "",
+      "access_reason": "allowed",
+      "audit_event_id": "8381f3a857ce4195afdebfc7507b4c5c"
+    },
+    {
+      "case_id": "inactive-member-deny",
+      "auth_allowed": false,
+      "access_allowed": false,
+      "expected_auth": false,
+      "expected_access": false,
+      "auth_reason": "",
+      "access_reason": "missing_principal",
+      "audit_event_id": "ff796cda656a41d6bec0cc726754383d"
+    },
+    {
+      "case_id": "cross-workspace-document-deny",
+      "auth_allowed": true,
+      "access_allowed": false,
+      "expected_auth": true,
+      "expected_access": false,
+      "auth_reason": "",
+      "access_reason": "acl_missing",
+      "audit_event_id": "b4c75c5e1d9c467c8c9db7199d3227b7"
+    },
+    {
+      "case_id": "missing-token-deny",
+      "auth_allowed": false,
+      "access_allowed": false,
+      "expected_auth": false,
+      "expected_access": false,
+      "auth_reason": "missing_token",
+      "access_reason": "missing_principal",
+      "audit_event_id": "825aee91cc364652854051f1f17ef4fc"
+    },
+    {
+      "case_id": "dev-token-disabled-in-production",
+      "auth_allowed": false,
+      "access_allowed": false,
+      "expected_auth": false,
+      "expected_access": false,
+      "auth_reason": "dev_token_disabled",
+      "access_reason": "missing_principal",
+      "audit_event_id": "900a4e8fcdec470fb245214e5bf134d8"
+    }
+  ],
+  "real_model_call": false,
+  "accuracy": null,
+  "qps": null,
+  "p95_latency_ms": null,
+  "gpu_deployment": null,
+  "notes": [
+    "Synthetic auth and ACL smoke only",
+    "Development tokens require explicit dev mode",
+    "Audit events are append-only JSONL"
+  ]
+}

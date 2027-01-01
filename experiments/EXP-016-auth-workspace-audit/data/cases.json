@@ -1,0 +1,62 @@
+[
+  {
+    "case_id": "admin-read-own-workspace",
+    "token": "dev:alice:ws-a:admin",
+    "auth_mode": "dev",
+    "workspace_id": "ws-a",
+    "doc_id": "doc-a-1",
+    "action": "read",
+    "expected_auth": true,
+    "expected_access": true
+  },
+  {
+    "case_id": "member-read-own-document",
+    "token": "dev:bob:ws-a:member",
+    "auth_mode": "dev",
+    "workspace_id": "ws-a",
+    "doc_id": "doc-a-1",
+    "action": "read",
+    "expected_auth": true,
+    "expected_access": true
+  },
+  {
+    "case_id": "inactive-member-deny",
+    "token": "dev:carol:ws-a:member:inactive",
+    "auth_mode": "dev",
+    "workspace_id": "ws-a",
+    "doc_id": "doc-a-1",
+    "action": "read",
+    "expected_auth": false,
+    "expected_access": false
+  },
+  {
+    "case_id": "cross-workspace-document-deny",
+    "token": "dev:dave:ws-b:member",
+    "auth_mode": "dev",
+    "workspace_id": "ws-b",
+    "doc_id": "doc-a-1",
+    "action": "read",
+    "expected_auth": true,
+    "expected_access": false
+  },
+  {
+    "case_id": "missing-token-deny",
+    "token": "",
+    "auth_mode": "dev",
+    "workspace_id": "ws-a",
+    "doc_id": "doc-a-1",
+    "action": "read",
+    "expected_auth": false,
+    "expected_access": false
+  },
+  {
+    "case_id": "dev-token-disabled-in-production",
+    "token": "dev:alice:ws-a:admin",
+    "auth_mode": "prod",
+    "workspace_id": "ws-a",
+    "doc_id": "doc-a-1",
+    "action": "read",
+    "expected_auth": false,
+    "expected_access": false
+  }
+]
