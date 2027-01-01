@@ -1,0 +1,11 @@
+experiment: EXP-013-dpo-kto-shadow
+base_model: Qwen/Qwen3-0.6B
+loss_types:
+  - dpo
+  - kto
+mode: dry-run
+adapter: peft_lora
+evidence_quality_gate: true
+weak_labels_as_training_gold: false
+real_model_call: false
+shadow_enabled: true

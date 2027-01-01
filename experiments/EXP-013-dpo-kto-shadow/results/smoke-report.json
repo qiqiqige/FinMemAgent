@@ -1,0 +1,105 @@
+{
+  "dataset_version": "exp013-preference-v1",
+  "source": "synthetic_fixture",
+  "dataset": {
+    "pair_count": 5,
+    "eligible_pair_count": 2,
+    "weak_label_rejected": 1,
+    "alignment_rejected": 0,
+    "chosen_gate_failed": 1,
+    "rejected_diagnostic_failed": 0,
+    "duplicate_rejected": 0,
+    "reason_counts": {
+      "pair_not_training_gold": 2,
+      "label_not_training_gold": 1,
+      "pair_ineligible": 1,
+      "chosen_scope_leak": 1,
+      "chosen_evidence_missing": 1,
+      "chosen_locator_gate_failed": 1,
+      "chosen_support_gate_failed": 1
+    },
+    "dataset_version": "exp013-preference-v1"
+  },
+  "formatted": {
+    "dpo_example_count": 2,
+    "kto_example_count": 4,
+    "dpo_path": "experiments\\EXP-013-dpo-kto-shadow\\results\\preferences_dpo.jsonl",
+    "kto_path": "experiments\\EXP-013-dpo-kto-shadow\\results\\preferences_kto.jsonl"
+  },
+  "policy_registry": {
+    "policy_id": "exp013-rule-shadow-v1",
+    "policy_fingerprint": "5879c433386162ea0f4e49d65f2f003ea6684e24326c41fbe5b154fd8d85a0d0",
+    "active_policy_id": "exp013-rule-shadow-v1",
+    "records_count": 3,
+    "policy_record_fingerprint": "5879c433386162ea0f4e49d65f2f003ea6684e24326c41fbe5b154fd8d85a0d0"
+  },
+  "shadow": {
+    "policy_version": "exp013-rule-shadow-v1",
+    "pair_count": 2,
+    "eligible_pair_count": 2,
+    "shadow_preference_accuracy": 1.0,
+    "evidence_gate_pass_rate": 1.0,
+    "chosen_gate_pass_rate": 1.0,
+    "unsupported_claim_rate": 0.0,
+    "scope_leak_rate": 0.0,
+    "token_delta": 465.0,
+    "latency_delta_ms": -635.0,
+    "fallback_count": 0,
+    "real_model_call": false,
+    "decisions": [
+      {
+        "pair_id": "pair-human-001",
+        "policy_version": "exp013-rule-shadow-v1",
+        "selected_candidate": "chosen",
+        "reference_candidate": "chosen",
+        "gate_result": true,
+        "divergence_reason": "",
+        "would_route": true,
+        "would_stop": true,
+        "fallback": false,
+        "chosen_score": 1.892,
+        "rejected_score": -1000000.0,
+        "chosen_gate_pass": true,
+        "rejected_gate_pass": false,
+        "token_delta": 480.0,
+        "latency_delta_ms": 90.0,
+        "unsupported_claim_rate": 0.0,
+        "scope_leak_rate": 0.0
+      },
+      {
+        "pair_id": "pair-diagnostic-005",
+        "policy_version": "exp013-rule-shadow-v1",
+        "selected_candidate": "chosen",
+        "reference_candidate": "chosen",
+        "gate_result": true,
+        "divergence_reason": "",
+        "would_route": true,
+        "would_stop": true,
+        "fallback": false,
+        "chosen_score": 1.916,
+        "rejected_score": -1000000.0,
+        "chosen_gate_pass": true,
+        "rejected_gate_pass": false,
+        "token_delta": 450.0,
+        "latency_delta_ms": -1360.0,
+        "unsupported_claim_rate": 0.0,
+        "scope_leak_rate": 0.0
+      }
+    ]
+  },
+  "dry_run": {
+    "mode": "dry-run",
+    "base_model": "Qwen/Qwen3-0.6B",
+    "adapter": "peft_lora",
+    "evidence_quality_gate": true,
+    "real_model_call": false
+  },
+  "accuracy": null,
+  "qps": null,
+  "gpu_deployment": null,
+  "notes": [
+    "Synthetic preference-pair smoke only",
+    "Weak labels and official anchors are excluded from training eligibility",
+    "No DPO/KTO weight update or real model call was executed"
+  ]
+}
