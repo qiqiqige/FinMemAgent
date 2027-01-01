@@ -1,0 +1,73 @@
+{
+  "migration_plan": {
+    "current_version": "0.0",
+    "target_version": "1.1",
+    "migrations": [
+      {
+        "version": "1.0",
+        "up_sql": "create table sessions(id text primary key)",
+        "down_sql": "drop table sessions",
+        "dependencies": [],
+        "destructive": false,
+        "checksum": "89dea3afc53a2938040a302949320bfc6d580d82472c12caf5fbc2eefd438ead"
+      },
+      {
+        "version": "1.1",
+        "up_sql": "alter table sessions add column workspace_id text",
+        "down_sql": "",
+        "dependencies": [
+          "1.0"
+        ],
+        "destructive": false,
+        "checksum": "89a65310a1875159efdf1ec072f6acdc1bfe722b313ea13fee7524cee000b466"
+      }
+    ],
+    "blocked_reasons": [],
+    "destructive_steps": [],
+    "valid": true
+  },
+  "backup": {
+    "manifest": {
+      "backup_id": "backup-001",
+      "source_db": "[redacted]",
+      "schema_version": "1.1",
+      "created_at": "2027-01-01T00:00:00+00:00",
+      "object_uri": "s3://finmem-backups/backup-001.dump",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "size_bytes": 4096,
+      "retention_until": "2027-01-31T00:00:00+00:00",
+      "encryption_ref": "[set]"
+    },
+    "verified": true,
+    "reasons": [],
+    "retention_status": "active"
+  },
+  "restore": {
+    "preflight_pass": true,
+    "dry_run": true,
+    "executed": false,
+    "rollback_point": "restore:backup-001",
+    "reasons": []
+  },
+  "deletion": {
+    "request_id": "4c397a68e1ae46d5908b4c67e71dc66a",
+    "allowed": false,
+    "tombstoned_resources": [
+      "doc-a"
+    ],
+    "purged_resources": [],
+    "blocked_legal_hold": [],
+    "blocked_workspace": [
+      "doc-b"
+    ],
+    "already_tombstoned": [],
+    "audit_event_ids": [
+      "a6d0373b0ca54d31bf24d80976f75943",
+      "d8d69be2546f4344a0914297a1aa4f1b"
+    ],
+    "reason": ""
+  },
+  "purged": [
+    "doc-a"
+  ]
+}

@@ -1,0 +1,6 @@
+experiment: EXP-018-postgres-lifecycle
+schema_version: v3
+backup_encryption_ref: env:POSTGRES_BACKUP_KEY
+dry_run_restore: true
+allow_destructive: false
+real_postgres: false

@@ -1,0 +1,8 @@
+[
+  {"case_id": "migration-valid", "kind": "migration"},
+  {"case_id": "migration-drift", "kind": "migration"},
+  {"case_id": "backup-verified", "kind": "backup"},
+  {"case_id": "restore-schema-mismatch", "kind": "restore"},
+  {"case_id": "delete-legal-hold", "kind": "delete"},
+  {"case_id": "delete-tombstone", "kind": "delete"}
+]
