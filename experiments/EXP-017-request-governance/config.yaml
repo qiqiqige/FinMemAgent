@@ -1,0 +1,7 @@
+experiment: EXP-017-request-governance
+auth_mode: dev
+rate_limit_capacity: 2
+rate_limit_refill_per_second: 0
+request_timeout_seconds: 0.05
+max_retries: 2
+real_model_call: false

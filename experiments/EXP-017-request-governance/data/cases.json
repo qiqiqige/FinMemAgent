@@ -1,0 +1,10 @@
+[
+  {"case_id": "secret-present", "kind": "secret", "name": "OPENAI_API_KEY", "env_value": "sk-test-redacted"},
+  {"case_id": "secret-missing", "kind": "secret", "name": "MISSING_SECRET", "env_value": null},
+  {"case_id": "rate-limit-workspace-a", "kind": "rate_limit", "workspace_id": "ws-a", "subject": "alice", "route": "/v1/chat", "requests": 3},
+  {"case_id": "rate-limit-workspace-b", "kind": "rate_limit", "workspace_id": "ws-b", "subject": "alice", "route": "/v1/chat", "requests": 1},
+  {"case_id": "explicit-cancel", "kind": "cancel", "reason": "client_disconnect"},
+  {"case_id": "deadline-exceeded", "kind": "deadline", "delay_seconds": 0.02},
+  {"case_id": "retryable-network", "kind": "retry", "error_code": "upstream_timeout"},
+  {"case_id": "non-retryable-auth", "kind": "retry", "error_code": "auth_denied"}
+]

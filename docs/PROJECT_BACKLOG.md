@@ -48,7 +48,7 @@
 ## P1 生产工程
 
 - [x] 用户认证、workspace 隔离、文档权限和审计日志（EXP-016：Principal、workspace ACL、dev/OIDC token boundary、FastAPI dependency 和 append-only audit log 已实现）
-- [ ] Secret Manager、API 限流、请求取消和超时治理（设计：docs/request_governance_design.md，实现进行中）
+- [x] Secret Manager、API 限流、请求取消和超时治理（EXP-017：SecretProvider/redaction、token bucket、RequestContext、deadline、timeout/retry 已实现）
 - [ ] PostgreSQL migration、备份、恢复和数据删除策略
 - [ ] Qdrant/Redis/PostgreSQL 生产连接池和故障注入测试
 - [ ] Phoenix/Langfuse 生产认证、采样和告警

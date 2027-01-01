@@ -1,0 +1,21 @@
+{
+  "case_count": 8,
+  "secret_resolution_success_rate": 1.0,
+  "secret_missing_rejected": true,
+  "secret_redaction_pass_rate": 1.0,
+  "rate_limit_deny_rate": 0.3333333333333333,
+  "workspace_key_isolation_rate": 1.0,
+  "cancel_propagation_rate": 1.0,
+  "deadline_enforcement_rate": 1.0,
+  "retry_policy_correctness": 1.0,
+  "real_model_call": false,
+  "accuracy": null,
+  "qps": null,
+  "p95_latency_ms": null,
+  "gpu_deployment": null,
+  "notes": [
+    "Synthetic request governance smoke only",
+    "Secret values are omitted from report and redacted before serialization",
+    "No production secret manager or distributed Redis limiter was contacted"
+  ]
+}
