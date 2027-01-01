@@ -1,0 +1,24 @@
+{
+  "backend_count": 3,
+  "pool_acquire_success_rate": 1.0,
+  "pool_release_idempotent_rate": 1.0,
+  "pool_exhausted_detected": true,
+  "health_degraded_detection_rate": 1.0,
+  "redis_fail_open": true,
+  "qdrant_fail_closed": true,
+  "postgresql_fail_closed": true,
+  "fail_mode_correctness": 1.0,
+  "fault_injected": true,
+  "fault_injection_recovery_rate": 1.0,
+  "secret_redaction_pass_rate": 1.0,
+  "real_backend_connections": false,
+  "accuracy": null,
+  "qps": null,
+  "p95_latency_ms": null,
+  "gpu_deployment": null,
+  "notes": [
+    "Synthetic pool and fault injection smoke only",
+    "No Qdrant, Redis or PostgreSQL server was contacted",
+    "Fault injection is explicitly enabled for this fake backend test"
+  ]
+}

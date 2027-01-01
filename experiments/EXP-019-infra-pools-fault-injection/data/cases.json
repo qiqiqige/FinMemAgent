@@ -1,0 +1,10 @@
+[
+  {"case_id": "healthy-qdrant", "backend": "qdrant", "operation": "read", "expected": "allow"},
+  {"case_id": "healthy-redis", "backend": "redis", "operation": "read", "expected": "allow"},
+  {"case_id": "healthy-postgresql", "backend": "postgresql", "operation": "write", "expected": "allow"},
+  {"case_id": "pool-exhausted", "backend": "postgresql", "operation": "acquire", "expected": "pool_exhausted"},
+  {"case_id": "redis-fail-open", "backend": "redis", "operation": "read", "expected": "fail_open"},
+  {"case_id": "qdrant-fail-closed", "backend": "qdrant", "operation": "write", "expected": "fail_closed"},
+  {"case_id": "postgresql-fail-closed", "backend": "postgresql", "operation": "write", "expected": "fail_closed"},
+  {"case_id": "fault-recovery", "backend": "qdrant", "operation": "read", "expected": "recovered"}
+]

@@ -1,0 +1,8 @@
+experiment: EXP-019-infra-pools-fault-injection
+backends: [qdrant, redis, postgresql]
+pool_max_size: 1
+redis_fail_mode: fail_open
+qdrant_fail_mode: fail_closed
+postgresql_fail_mode: fail_closed
+enable_fault_injection: true
+real_backend_connections: false
