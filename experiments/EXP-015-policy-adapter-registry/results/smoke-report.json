@@ -1,0 +1,28 @@
+{
+  "artifact_count": 4,
+  "bundle_count": 2,
+  "activation_success": true,
+  "rollback_success": true,
+  "compatibility_failure_count": 2,
+  "base_model_mismatch_reasons": [
+    "base_model_mismatch"
+  ],
+  "tokenizer_mismatch_reasons": [
+    "tokenizer_fingerprint_mismatch"
+  ],
+  "analysis_only_rejected": true,
+  "drift_count": 0,
+  "replayable": true,
+  "weight_uri_only": true,
+  "real_model_call": false,
+  "real_weight_load": false,
+  "accuracy": null,
+  "qps": null,
+  "p95_latency_ms": null,
+  "gpu_deployment": null,
+  "notes": [
+    "Synthetic registry smoke only",
+    "Adapter registry stores URI and sha256 metadata, not model weights",
+    "Weak-label dataset is analysis-only and cannot enter an active bundle"
+  ]
+}

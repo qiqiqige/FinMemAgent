@@ -1,0 +1,48 @@
+[
+  {
+    "artifact_id": "adapter-tool-policy-v1",
+    "kind": "adapter",
+    "version": "v1",
+    "uri": "s3://finmem-adapters/tool-policy-v1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "size_bytes": 1048576,
+    "base_model": "Qwen/Qwen3-0.6B",
+    "architecture": "Qwen3ForCausalLM",
+    "tokenizer_fingerprint": "tokenizer-qwen3-v1",
+    "adapter_type": "peft_lora",
+    "task_type": "finance-tool-policy",
+    "source": "human_review",
+    "status": "ready",
+    "lineage": ["exp012-tool-action-sft-v1"]
+  },
+  {
+    "artifact_id": "dataset-tool-policy-v1",
+    "kind": "dataset",
+    "version": "v1",
+    "uri": "registry://datasets/tool-policy-v1",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "size_bytes": 4096,
+    "base_model": "Qwen/Qwen3-0.6B",
+    "architecture": "Qwen3ForCausalLM",
+    "tokenizer_fingerprint": "tokenizer-qwen3-v1",
+    "task_type": "finance-tool-policy",
+    "source": "human_review",
+    "status": "ready",
+    "lineage": ["exp012-tool-action-sft-v1"]
+  },
+  {
+    "artifact_id": "weak-label-analysis-v1",
+    "kind": "dataset",
+    "version": "analysis-v1",
+    "uri": "registry://datasets/weak-label-analysis-v1",
+    "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "size_bytes": 2048,
+    "base_model": "Qwen/Qwen3-0.6B",
+    "architecture": "Qwen3ForCausalLM",
+    "tokenizer_fingerprint": "tokenizer-qwen3-v1",
+    "task_type": "finance-tool-policy",
+    "source": "weak_label",
+    "status": "analysis_only",
+    "lineage": []
+  }
+]

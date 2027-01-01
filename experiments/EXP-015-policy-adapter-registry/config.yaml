@@ -1,0 +1,8 @@
+experiment: EXP-015-policy-adapter-registry
+base_model: Qwen/Qwen3-0.6B
+architecture: Qwen3ForCausalLM
+tokenizer_fingerprint: tokenizer-qwen3-v1
+task_type: finance-tool-policy
+reward_version: evidence-gate-reward-v1
+real_model_call: false
+weight_uri_only: true
