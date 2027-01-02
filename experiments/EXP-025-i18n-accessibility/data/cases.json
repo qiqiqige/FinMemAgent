@@ -1,6 +1,5 @@
 [
-  {"name": "default_locale", "locale": "zh-CN"},
-  {"name": "english_locale", "locale": "en-US"},
-  {"name": "drawer_keyboard", "keys": ["Escape", "Tab"]},
-  {"name": "reduced_motion", "media_query": "prefers-reduced-motion"}
+  {"locale": "zh-CN", "key": "session.history", "expected": "会话历史"},
+  {"locale": "en-US", "key": "session.history", "expected": "Session history"},
+  {"locale": "unknown", "key": "session.history", "expected": "会话历史"}
 ]

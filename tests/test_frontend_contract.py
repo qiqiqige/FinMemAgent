@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "frontend" / "index.html"
 APP = ROOT / "frontend" / "app.js"
 STYLES = ROOT / "frontend" / "styles.css"
+I18N = ROOT / "frontend" / "i18n.js"
 
 
 def _read(path: Path) -> str:
@@ -155,3 +156,37 @@ def test_frontend_exposes_locator_copy_page_jump_and_table_highlight() -> None:
     assert "evidence-cell-highlight" in css
     assert "复制引用" in app
     assert "打开第" in app
+
+
+def test_frontend_i18n_catalog_has_default_and_english_fallback() -> None:
+    html = _read(INDEX)
+    i18n = _read(I18N)
+
+    assert 'script src="./i18n.js"' in html
+    assert "'zh-CN'" in i18n and "'en-US'" in i18n
+    for key in ("session.history", "audit.records", "session.search", "chat.start"):
+        assert key in i18n
+    assert "FinGraphI18n" in i18n
+    assert "setLocale" in i18n and "applyDataI18n" in i18n
+    assert "data-i18n" in html
+
+
+def test_frontend_reduced_motion_rule_is_present() -> None:
+    css = _read(STYLES)
+    assert "prefers-reduced-motion: reduce" in css
+    assert "focus-visible" in css
+
+
+def test_frontend_exposes_keyboard_drawer_and_reduced_motion_contract() -> None:
+    html = _read(INDEX)
+    app = _read(APP)
+    css = _read(STYLES)
+
+    assert html.count('role="dialog"') >= 3
+    assert html.count('aria-modal="true"') >= 3
+    assert 'tabindex="-1"' in html
+    assert "handleDrawerKeyboard" in app
+    assert "event.key === 'Escape'" in app
+    assert "drawerFocusOrigins" in app
+    assert "prefers-reduced-motion" in css
+    assert ".drawer-panel:focus-visible" in css

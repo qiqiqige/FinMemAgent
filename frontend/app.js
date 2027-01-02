@@ -49,6 +49,8 @@ const conversationView = byId('conversation-view');
 const connectionStatus = byId('connection-status');
 const connectionBannerText = byId('connection-banner-text');
 const modelHealthExplanation = byId('model-health-explanation');
+const drawerFocusOrigins = new WeakMap();
+let activeDrawer = null;
 
 const STATUS_LABELS = {
   idle: '准备开始',
@@ -262,11 +264,21 @@ function addMessage(kind, title, content, citations = [], response = null) {
   messages.scrollTop = messages.scrollHeight;
 }
 
-function openDrawer(drawer) {
+function drawerFocusableElements(drawer) {
+  if (!drawer) return [];
+  return Array.from(drawer.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+    .filter((node) => !node.disabled && !node.hidden && node.getClientRects().length);
+}
+
+function openDrawer(drawer, trigger = document.activeElement) {
   if (!drawer) return;
+  drawerFocusOrigins.set(drawer, trigger instanceof HTMLElement ? trigger : null);
   drawer.hidden = false;
   drawer.setAttribute('aria-hidden', 'false');
   document.body.classList.add('drawer-open');
+  activeDrawer = drawer;
+  const firstFocusable = drawerFocusableElements(drawer)[0];
+  window.requestAnimationFrame(() => (firstFocusable || drawer).focus());
 }
 
 function closeDrawer(drawer) {
@@ -274,6 +286,34 @@ function closeDrawer(drawer) {
   drawer.hidden = true;
   drawer.setAttribute('aria-hidden', 'true');
   if (!document.querySelector('.drawer:not([hidden])')) document.body.classList.remove('drawer-open');
+  if (activeDrawer === drawer) activeDrawer = null;
+  const origin = drawerFocusOrigins.get(drawer);
+  if (origin && document.contains(origin)) window.requestAnimationFrame(() => origin.focus());
+}
+
+function handleDrawerKeyboard(event) {
+  if (!activeDrawer || activeDrawer.hidden) return;
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    closeDrawer(activeDrawer);
+    return;
+  }
+  if (event.key !== 'Tab') return;
+  const focusable = drawerFocusableElements(activeDrawer);
+  if (!focusable.length) {
+    event.preventDefault();
+    activeDrawer.focus();
+    return;
+  }
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
 }
 
 function showToast(message) {
@@ -762,10 +802,9 @@ async function submitQuery(queryOverride = '', retry = false, source = 'empty') 
 
 function bindDrawerControls() {
   document.querySelectorAll('[data-close-drawer]').forEach((node) => node.addEventListener('click', () => {
-    closeDrawer(auditDrawer);
-    closeDrawer(evidenceDrawer);
-    closeDrawer(sessionDrawer);
-    if (sessionTitle) sessionTitle.setAttribute('aria-expanded', 'false');
+    const drawer = node.closest('.drawer');
+    closeDrawer(drawer);
+    if (drawer === sessionDrawer && sessionTitle) sessionTitle.setAttribute('aria-expanded', 'false');
   }));
   document.querySelectorAll('[data-open-audit]').forEach((node) => node.addEventListener('click', () => openDrawer(auditDrawer)));
   document.querySelectorAll('[data-close-audit]').forEach((node) => node.addEventListener('click', () => closeDrawer(auditDrawer)));
@@ -839,6 +878,7 @@ if (activeQueryInput) activeQueryInput.addEventListener('keydown', (event) => {
     submitQuery('', false, 'active');
   }
 });
+document.addEventListener('keydown', handleDrawerKeyboard);
 
 renderScenarios();
 renderSuggestions();

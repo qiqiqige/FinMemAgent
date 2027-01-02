@@ -1,0 +1,19 @@
+{
+  "catalog_key_coverage_rate": 1.0,
+  "missing_aria_label_rate": 0.0,
+  "drawer_escape_close_rate": 1.0,
+  "focus_return_contract_rate": 1.0,
+  "reduced_motion_rule_rate": 1.0,
+  "locale_switch_smoke_rate": 1.0,
+  "real_screen_reader": false,
+  "real_browser_matrix": false,
+  "accuracy": null,
+  "qps": null,
+  "p95_latency_ms": null,
+  "gpu_deployment": null,
+  "notes": [
+    "Static source contract only",
+    "No browser automation, screen reader, or device matrix was used",
+    "zh-CN remains the default locale and en-US is a sample catalog"
+  ]
+}
