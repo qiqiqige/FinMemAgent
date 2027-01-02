@@ -19,7 +19,7 @@ except ImportError:  # pragma: no cover
 from backend.app.agents.coordinator import MultiAgentCoordinator
 from backend.app.agents.model_router import LogicalAgentRouter, ROLE_PROMPTS
 from backend.app.compression.context_policy import ContextCompressor
-from backend.app.document import DocumentParser, DocumentStore
+from backend.app.document import DocumentParser, DocumentStore, EvidenceLocatorService
 from backend.app.graph.workflow import build_graph
 from backend.app.infra.cache import RedisEvidenceCache
 from backend.app.infra.checkpoint import PostgresCheckpointRuntime
@@ -53,6 +53,7 @@ _checkpointer = _checkpoint_runtime.open() if _checkpoint_runtime else None
 _graph = build_graph(_checkpointer)
 _parser = DocumentParser()
 _document_store = DocumentStore(settings.document_store_dir)
+_evidence_locator = EvidenceLocatorService(_document_store)
 _retrieval = RetrievalService()
 _qdrant = QdrantEvidenceStore(
     url=settings.qdrant_url,
@@ -366,6 +367,13 @@ if FastAPI is not None:
     @app.get("/v1/documents")
     def list_documents() -> dict[str, Any]:
         return {"documents": [item.model_dump(mode="json") for item in _document_store.manifests()]}
+
+    @app.get("/v1/documents/{doc_id}/evidence/{evidence_id}")
+    def get_document_evidence(doc_id: str, evidence_id: str) -> dict[str, Any]:
+        located = _evidence_locator.lookup(doc_id, evidence_id)
+        if located is None:
+            raise HTTPException(status_code=404, detail="evidence_not_found")
+        return located.model_dump(mode="json")
 
     @app.get("/v1/sessions")
     def list_sessions(

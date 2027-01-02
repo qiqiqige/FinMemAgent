@@ -28,6 +28,7 @@ from backend.app.document.pdf_ingest import (
     parse_pdf_path,
 )
 from backend.app.document.store import DocumentStore
+from backend.app.document.evidence_locator import EvidenceLocator, EvidenceLookup, EvidenceLocatorService
 
 __all__ = [
     "DocumentChunk",
@@ -38,6 +39,9 @@ __all__ = [
     "TableCell",
     "DocumentParser",
     "DocumentStore",
+    "EvidenceLocator",
+    "EvidenceLookup",
+    "EvidenceLocatorService",
     "LayoutBBox",
     "LayoutBlock",
     "LayoutDocument",
