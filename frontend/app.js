@@ -31,8 +31,12 @@ const runPlan = byId('run-plan');
 const runPlanSteps = byId('run-plan-steps');
 const auditDrawer = byId('audit-drawer');
 const evidenceDrawer = byId('evidence-drawer');
+const sessionDrawer = byId('session-drawer');
 const auditContent = byId('audit-content');
 const evidenceContent = byId('evidence-content');
+const sessionContent = byId('session-content');
+const sessionSearchInput = byId('session-search-input');
+const sessionTitle = byId('session-title');
 const connectionBanner = byId('connection-banner');
 const suggestionList = byId('suggestion-list');
 const scenarioGrid = byId('scenario-grid');
@@ -242,6 +246,145 @@ function closeDrawer(drawer) {
   if (!document.querySelector('.drawer:not([hidden])')) document.body.classList.remove('drawer-open');
 }
 
+function showToast(message) {
+  const region = byId('toast-region');
+  if (!region || !message) return;
+  const item = document.createElement('div');
+  item.className = 'toast';
+  item.textContent = message;
+  region.appendChild(item);
+  window.setTimeout(() => item.remove(), 3600);
+}
+
+function sessionRecordValue(payload) {
+  return payload?.session || payload?.record || payload || {};
+}
+
+function formatSessionDate(value) {
+  if (!value) return '时间未知';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return String(value);
+  return date.toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+}
+
+function renderSessionHistory(items = []) {
+  if (!sessionContent) return;
+  clearNode(sessionContent);
+  if (!items.length) {
+    const empty = document.createElement('div');
+    empty.className = 'drawer-empty';
+    empty.textContent = '没有找到匹配的研究会话。';
+    sessionContent.appendChild(empty);
+    return;
+  }
+  items.forEach((item) => {
+    const record = sessionRecordValue(item);
+    const card = document.createElement('article');
+    card.className = 'session-card';
+    card.dataset.threadId = record.thread_id || '';
+    const heading = document.createElement('div');
+    heading.className = 'session-card-heading';
+    const title = document.createElement('strong');
+    title.textContent = record.title || record.last_query || '未命名研究';
+    const status = document.createElement('span');
+    status.className = 'session-status';
+    status.dataset.status = record.status || 'unknown';
+    status.textContent = STATUS_LABELS[record.status] || record.status || '已保存';
+    heading.append(title, status);
+    const meta = document.createElement('small');
+    const documentCount = Array.isArray(record.document_ids) ? record.document_ids.length : Number(record.document_count || 0);
+    meta.textContent = `${formatSessionDate(record.updated_at || record.created_at)} · ${documentCount} 份文档`;
+    const preview = document.createElement('p');
+    preview.textContent = record.last_query || record.last_answer || '没有问题摘要';
+    card.append(heading, meta, preview);
+    const actions = document.createElement('div');
+    actions.className = 'session-card-actions';
+    const open = button('打开', 'inline-action', () => loadSession(record.thread_id));
+    const exportButton = button('导出', 'inline-action', () => exportSession(record.thread_id));
+    actions.append(open, exportButton);
+    if (['failed', 'error', 'degraded'].includes(record.status)) {
+      actions.append(button('准备回放', 'inline-action', () => prepareReplay(record.thread_id)));
+    }
+    card.appendChild(actions);
+    sessionContent.appendChild(card);
+  });
+}
+
+async function loadSessionHistory(query = '') {
+  if (!sessionContent) return;
+  sessionContent.innerHTML = '<div class="drawer-empty">正在读取会话记录……</div>';
+  try {
+    const suffix = query ? `?query=${encodeURIComponent(query)}&limit=30` : '?limit=30';
+    const data = await getJson(`/v1/sessions${suffix}`);
+    renderSessionHistory(data.sessions || data.items || []);
+  } catch (error) {
+    sessionContent.innerHTML = '';
+    const empty = document.createElement('div');
+    empty.className = 'drawer-empty';
+    empty.textContent = '暂时无法读取会话记录。';
+    sessionContent.appendChild(empty);
+    showToast(error.message || '会话历史加载失败');
+  }
+}
+
+async function loadSession(threadId) {
+  if (!threadId) return;
+  try {
+    const data = await getJson(`/v1/sessions/${encodeURIComponent(threadId)}`);
+    const record = sessionRecordValue(data);
+    state.threadId = record.thread_id || threadId;
+    window.sessionStorage.setItem('fingraph-thread-id', state.threadId);
+    state.lastQuery = record.last_query || '';
+    state.lastResponse = record.last_response || null;
+    if (sessionTitle) sessionTitle.textContent = record.title || '当前会话';
+    closeDrawer(sessionDrawer);
+    revealConversation();
+    clearNode(messages);
+    if (state.lastQuery) addMessage('user', '我', state.lastQuery);
+    if (record.last_answer) addMessage('bot', '稽言', record.last_answer, record.citations || [], record.last_response || record);
+    if (record.last_response) {
+      updatePlanFromTrace(record.last_response.trace || record.trace || []);
+      renderAudit(record.last_response);
+    }
+  } catch (error) {
+    showToast(error.message || '会话加载失败');
+  }
+}
+
+async function exportSession(threadId) {
+  if (!threadId) return;
+  try {
+    const response = await fetch(`${API}/v1/sessions/${encodeURIComponent(threadId)}/export?format=markdown`);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `fingraph-${threadId}.md`;
+    link.click();
+    URL.revokeObjectURL(url);
+  } catch (error) {
+    showToast(error.message || '导出失败');
+  }
+}
+
+async function prepareReplay(threadId) {
+  if (!threadId) return;
+  try {
+    const data = await getJson(`/v1/sessions/${encodeURIComponent(threadId)}/replay`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ execute: false }) });
+    const payload = data.payload || data.replay_payload || data;
+    const query = payload.query || payload.last_query || '';
+    if (!query) throw new Error('该失败会话没有可回放的问题');
+    revealConversation();
+    if (activeQueryInput) activeQueryInput.value = query;
+    if (queryInput) queryInput.value = query;
+    closeDrawer(sessionDrawer);
+    showToast('回放参数已放入输入框，确认后再发送');
+  } catch (error) {
+    showToast(error.message || '失败样例回放准备失败');
+  }
+}
+
 function addLabeledValue(parent, label, value) {
   const row = document.createElement('div');
   row.className = 'audit-row';
@@ -434,6 +577,7 @@ async function submitQuery(queryOverride = '', retry = false, source = 'empty') 
     });
     state.threadId = data.thread_id || state.threadId;
     if (state.threadId) window.sessionStorage.setItem('fingraph-thread-id', state.threadId);
+    if (sessionTitle) sessionTitle.textContent = state.lastQuery ? state.lastQuery.slice(0, 24) : '当前会话';
     state.lastResponse = data;
     updatePlanFromTrace(data.trace || []);
     const finalStatus = data.status === 'completed' ? 'completed' : data.status === 'needs_clarification' ? 'needs_clarification' : 'error';
@@ -459,6 +603,8 @@ function bindDrawerControls() {
   document.querySelectorAll('[data-close-drawer]').forEach((node) => node.addEventListener('click', () => {
     closeDrawer(auditDrawer);
     closeDrawer(evidenceDrawer);
+    closeDrawer(sessionDrawer);
+    if (sessionTitle) sessionTitle.setAttribute('aria-expanded', 'false');
   }));
   document.querySelectorAll('[data-open-audit]').forEach((node) => node.addEventListener('click', () => openDrawer(auditDrawer)));
   document.querySelectorAll('[data-close-audit]').forEach((node) => node.addEventListener('click', () => closeDrawer(auditDrawer)));
@@ -499,6 +645,24 @@ if (auditToggle) auditToggle.addEventListener('click', () => {
   else closeDrawer(auditDrawer);
   auditToggle.setAttribute('aria-expanded', String(!auditDrawer.hidden));
 });
+if (sessionTitle) sessionTitle.addEventListener('click', () => {
+  if (!sessionDrawer) return;
+  if (sessionDrawer.hidden) {
+    openDrawer(sessionDrawer);
+    sessionTitle.setAttribute('aria-expanded', 'true');
+    loadSessionHistory(sessionSearchInput?.value || '');
+  } else {
+    closeDrawer(sessionDrawer);
+    sessionTitle.setAttribute('aria-expanded', 'false');
+  }
+});
+if (sessionSearchInput) {
+  let searchTimer = null;
+  sessionSearchInput.addEventListener('input', () => {
+    window.clearTimeout(searchTimer);
+    searchTimer = window.setTimeout(() => loadSessionHistory(sessionSearchInput.value.trim()), 220);
+  });
+}
 if (messages) messages.addEventListener('click', (event) => {
   if (event.target instanceof HTMLElement && event.target.dataset.retry === 'true') submitQuery(state.lastQuery, true);
 });

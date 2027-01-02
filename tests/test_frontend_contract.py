@@ -35,6 +35,9 @@ def test_frontend_files_exist_and_expose_stable_dom_contract() -> None:
         "evidence-drawer",
         "audit-content",
         "evidence-content",
+        "session-drawer",
+        "session-content",
+        "session-search-input",
     }
     missing = sorted(
         item
@@ -87,6 +90,8 @@ def test_frontend_state_machine_and_api_paths_are_declared() -> None:
     assert "route-select" in app
     assert "audit-drawer" in app
     assert "evidence-drawer" in app
+    assert "session-drawer" in app
+    assert "/v1/sessions" in app
 
 
 def test_frontend_uses_inline_plan_and_drawers_instead_of_fixed_three_column_workspace() -> None:
@@ -112,3 +117,15 @@ def test_frontend_keeps_connection_and_run_controls_accessible() -> None:
     assert re.search(r'<button[^>]+id="attach-button"', html)
     assert re.search(r'<button[^>]+id="submit-button"', html)
     assert re.search(r'<select[^>]+id="route-select"', html)
+
+
+def test_frontend_exposes_history_export_and_failure_replay_actions() -> None:
+    html = _read(INDEX)
+    app = _read(APP)
+
+    assert "会话历史" in html
+    assert "搜索问题或文档" in html
+    assert "/export?format=markdown" in app
+    assert "/replay" in app
+    assert "execute: false" in app
+    assert "准备回放" in app

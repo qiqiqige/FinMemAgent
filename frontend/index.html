@@ -15,7 +15,7 @@
         <span class="brand-copy"><strong>稽言</strong><small>FinGraph Insight · 财报研究助手</small></span>
       </a>
       <div class="header-actions">
-        <button id="session-title" class="session-switch" type="button" aria-label="当前会话">新建研究</button>
+        <button id="session-title" class="session-switch" type="button" aria-label="打开会话历史" aria-controls="session-drawer" aria-expanded="false">会话历史</button>
         <span id="connection-status" class="connection-status" data-state="checking"><i></i><span>连接中</span></span>
         <button id="audit-toggle" class="header-button" type="button" aria-controls="audit-drawer" aria-expanded="false">审计记录</button>
       </div>
@@ -135,6 +135,14 @@
     <div class="drawer-panel">
       <header class="drawer-header"><div><span class="eyebrow">原文证据</span><h2 id="evidence-title">引用详情</h2></div><button class="drawer-close" type="button" data-close-drawer="evidence-drawer" aria-label="关闭引用详情">×</button></header>
       <div id="evidence-content" class="drawer-content"><div class="drawer-empty">点击回答中的引用芯片查看页码、表格和原文。</div></div>
+    </div>
+  </aside>
+  <aside id="session-drawer" class="drawer session-drawer" aria-labelledby="session-title-heading" aria-hidden="true" hidden>
+    <div class="drawer-backdrop" data-close-drawer="session-drawer"></div>
+    <div class="drawer-panel">
+      <header class="drawer-header"><div><span class="eyebrow">研究记录</span><h2 id="session-title-heading">会话历史</h2></div><button class="drawer-close" type="button" data-close-drawer="session-drawer" aria-label="关闭会话历史">×</button></header>
+      <div class="session-search"><label for="session-search-input">搜索问题或文档</label><input id="session-search-input" type="search" placeholder="输入关键词" autocomplete="off" /></div>
+      <div id="session-content" class="drawer-content"><div class="drawer-empty">这里会显示最近的研究会话。</div></div>
     </div>
   </aside>
   <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
