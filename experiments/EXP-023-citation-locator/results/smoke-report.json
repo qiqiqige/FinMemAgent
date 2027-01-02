@@ -1,0 +1,22 @@
+{
+  "locator_schema_valid_rate": 1.0,
+  "table_cell_render_rate": 1.0,
+  "highlight_target_rate": 1.0,
+  "citation_copy_format_rate": 1.0,
+  "page_jump_target_rate": 1.0,
+  "missing_locator_no_guess_rate": 1.0,
+  "cross_document_locator_leak_rate": 0.0,
+  "frontend_contract_rate": 1.0,
+  "no_external_side_effect_rate": 1.0,
+  "real_pdf_viewer": false,
+  "real_browser_clipboard": false,
+  "accuracy": null,
+  "qps": null,
+  "p95_latency_ms": null,
+  "gpu_deployment": null,
+  "notes": [
+    "Synthetic DocumentChunk and TableBlock locator smoke only",
+    "No browser, PDF viewer, uploaded bytes, or remote endpoint was contacted",
+    "Cross-document metric is a leak rate and must remain 0.0"
+  ]
+}
