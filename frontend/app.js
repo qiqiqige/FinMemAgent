@@ -9,6 +9,8 @@ const state = {
   lastResponse: null,
   controller: null,
   suggestionOffset: 0,
+  progress: {},
+  progressTimers: {},
 };
 
 const byId = (id) => document.getElementById(id);
@@ -46,6 +48,7 @@ const emptyState = byId('empty-state');
 const conversationView = byId('conversation-view');
 const connectionStatus = byId('connection-status');
 const connectionBannerText = byId('connection-banner-text');
+const modelHealthExplanation = byId('model-health-explanation');
 
 const STATUS_LABELS = {
   idle: '准备开始',
@@ -136,6 +139,33 @@ function setConnection(message, kind = 'ok') {
     connectionStatus.dataset.state = kind === 'error' ? 'offline' : kind === 'warn' ? 'warning' : 'online';
     const label = connectionStatus.querySelector('span');
     if (label) label.textContent = kind === 'error' ? '连接中断' : kind === 'warn' ? '需检查' : '在线';
+  }
+}
+
+function progressLabel(snapshot = {}) {
+  const labels = {
+    queued: '排队中', parsing: '解析中', table_reconstruction: '恢复表格',
+    indexing_lexical: '建立关键词索引', indexing_vector: '写入向量索引',
+    completed: '已就绪', failed: '处理失败',
+  };
+  const label = labels[snapshot.phase] || '处理中';
+  const percent = Number.isFinite(Number(snapshot.progress)) ? ` ${Math.round(Number(snapshot.progress) * 100)}%` : '';
+  return `${label}${percent}`;
+}
+
+async function loadDocumentProgress(docId, attempt = 0) {
+  if (!docId) return;
+  try {
+    const snapshot = await getJson(`/v1/documents/${encodeURIComponent(docId)}/progress`);
+    state.progress[docId] = snapshot;
+    renderDocuments();
+    if (!['completed', 'failed'].includes(snapshot.status) && attempt < 20) {
+      window.clearTimeout(state.progressTimers[docId]);
+      state.progressTimers[docId] = window.setTimeout(() => loadDocumentProgress(docId, attempt + 1), 800);
+    }
+  } catch (error) {
+    state.progress[docId] = { phase: 'failed', status: 'failed', user_message: '暂时无法读取解析进度', retryable: true };
+    renderDocuments();
   }
 }
 
@@ -587,8 +617,10 @@ function renderDocuments() {
     state.documents.forEach((documentItem) => {
       const chip = document.createElement('span');
       chip.className = 'document-chip';
-      chip.textContent = `${documentItem.filename || '文档'}${documentItem.page_count ? ` · ${documentItem.page_count} 页` : ''}`;
+      const snapshot = state.progress[documentItem.doc_id] || {};
+      chip.textContent = `${documentItem.filename || '文档'}${documentItem.page_count ? ` · ${documentItem.page_count} 页` : ''} · ${progressLabel(snapshot)}`;
       chip.title = documentItem.doc_id || '';
+      chip.dataset.progress = snapshot.status || 'unknown';
       context.appendChild(chip);
     });
   });
@@ -623,14 +655,19 @@ async function refreshHealth() {
       getJson('/v1/agents/manifest'),
     ]);
     const backendOk = backend.status === 'ok';
-    const modelOk = model.ok === true || model.status === 'ok';
+    const explanation = model.explanation || {};
+    const modelOk = model.ok === true || model.status === 'ok' || explanation.state === 'disabled' || explanation.state === 'ready';
     const infraOk = infra.status === 'configured' || infra.status === 'ok';
     if (backendOk && modelOk) setConnection('', 'ok');
-    else setConnection('模型服务需要检查', 'warn');
+    else setConnection(explanation.user_message || '模型服务需要检查', 'warn');
+    if (modelHealthExplanation) {
+      modelHealthExplanation.hidden = !explanation.next_action || explanation.state === 'ready' || explanation.state === 'disabled';
+      modelHealthExplanation.textContent = explanation.next_action || '';
+    }
     const stateNode = byId('connection-state');
     if (stateNode) stateNode.textContent = backendOk && modelOk ? '在线' : '需检查';
     const modelNode = byId('model-state');
-    if (modelNode) modelNode.textContent = modelOk ? `${model.model || '模型'} 在线` : '模型不可用';
+    if (modelNode) modelNode.textContent = explanation.state === 'disabled' ? '证据链模式' : modelOk ? `${model.model || '模型'} 在线` : '模型不可用';
     const infraNode = byId('infra-state');
     if (infraNode) infraNode.textContent = infraOk ? '基础设施在线' : '基础设施需检查';
     const roleNode = byId('agent-state');
@@ -654,7 +691,9 @@ async function uploadFile(file) {
     if (data.status !== 'accepted' || !data.doc_id) throw new Error(data.error || '文档解析失败');
     state.docIds.push(data.doc_id);
     state.documents.push(data);
+    state.progress[data.doc_id] = { phase: 'queued', status: 'queued', progress: 0, user_message: '已排队，准备解析文档' };
     renderDocuments();
+    loadDocumentProgress(data.doc_id);
     revealConversation();
     addMessage('system', '文档已加入会话', `${data.filename} 已解析，${data.page_count || 0} 页，${data.chunk_count || 0} 个证据块。`);
     setState('idle');

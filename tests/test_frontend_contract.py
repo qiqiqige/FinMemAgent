@@ -119,6 +119,17 @@ def test_frontend_keeps_connection_and_run_controls_accessible() -> None:
     assert re.search(r'<select[^>]+id="route-select"', html)
 
 
+def test_frontend_exposes_document_progress_and_health_explanation() -> None:
+    html = _read(INDEX)
+    app = _read(APP)
+
+    assert "model-health-explanation" in html
+    assert "/v1/documents/" in app and "/progress" in app
+    assert "progressLabel" in app
+    assert "explanation.user_message" in app
+    assert "dataset.progress" in app
+
+
 def test_frontend_exposes_history_export_and_failure_replay_actions() -> None:
     html = _read(INDEX)
     app = _read(APP)

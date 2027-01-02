@@ -58,7 +58,7 @@
 
 - [x] 会话历史、搜索、导出和失败样例回放（EXP-022：JSONL session store、搜索、workspace 隔离、JSON/Markdown 导出、失败 dry-run replay 和前端历史抽屉已实现）
 - [x] 表格单元格高亮、引用复制和页码跳转（EXP-023：EvidenceLocator、文档范围校验、表格单元格高亮、引用复制、safe page jump 和证据 endpoint 已实现）
-- [ ] 解析进度、索引进度和模型服务状态解释
+- [x] 解析进度、索引进度和模型服务状态解释（EXP-024：ProgressSnapshot/Store、上传阶段写入、progress/retry API、模型健康 explanation 和前端轮询已实现）
 - [ ] 多语言文案和无障碍键盘操作
 - [ ] 产品级演示数据和可复现验收脚本
 

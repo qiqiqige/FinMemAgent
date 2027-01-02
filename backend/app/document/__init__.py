@@ -29,6 +29,7 @@ from backend.app.document.pdf_ingest import (
 )
 from backend.app.document.store import DocumentStore
 from backend.app.document.evidence_locator import EvidenceLocator, EvidenceLookup, EvidenceLocatorService
+from backend.app.document.progress import PHASES, ProgressSnapshot, ProgressStore, ProgressTransitionError
 
 __all__ = [
     "DocumentChunk",
@@ -42,6 +43,10 @@ __all__ = [
     "EvidenceLocator",
     "EvidenceLookup",
     "EvidenceLocatorService",
+    "PHASES",
+    "ProgressSnapshot",
+    "ProgressStore",
+    "ProgressTransitionError",
     "LayoutBBox",
     "LayoutBlock",
     "LayoutDocument",

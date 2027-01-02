@@ -1,0 +1,13 @@
+experiment: EXP-024
+progress_store: runtime/document-progress.jsonl
+poll_interval_ms: 800
+max_poll_attempts: 20
+model_calls_default: false
+phases:
+  - queued
+  - parsing
+  - table_reconstruction
+  - indexing_lexical
+  - indexing_vector
+  - completed
+  - failed

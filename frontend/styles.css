@@ -65,6 +65,9 @@ button:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visi
 .prompt-composer textarea { display: block; width: 100%; min-height: 82px; padding: 12px 13px; border: 0; outline: 0; resize: vertical; background: transparent; color: var(--ink); font-size: 16px; line-height: 1.6; }
 .prompt-composer textarea::placeholder { color: #a4aaa4; }
 .document-context { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; min-height: 31px; padding: 0 10px 3px; }
+.document-chip { display: inline-flex; align-items: center; max-width: 100%; padding: 6px 9px; border: 1px solid var(--mint); border-radius: 8px; background: var(--teal-soft); color: var(--teal-deep); font-size: 11px; }
+.document-chip[data-progress="failed"] { border-color: #eac9bd; background: #fff5f0; color: #855044; }
+.model-health-explanation { color: #89642f; font-size: 11px; }
 .context-empty { display: flex; align-items: center; gap: 7px; color: #9a9b94; font-size: 11px; }
 .paperclip { display: grid; width: 20px; height: 20px; place-items: center; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); }
 .file-list { display: flex; flex-wrap: wrap; gap: 7px; }

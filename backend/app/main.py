@@ -19,7 +19,7 @@ except ImportError:  # pragma: no cover
 from backend.app.agents.coordinator import MultiAgentCoordinator
 from backend.app.agents.model_router import LogicalAgentRouter, ROLE_PROMPTS
 from backend.app.compression.context_policy import ContextCompressor
-from backend.app.document import DocumentParser, DocumentStore, EvidenceLocatorService
+from backend.app.document import DocumentParser, DocumentStore, EvidenceLocatorService, ProgressStore
 from backend.app.graph.workflow import build_graph
 from backend.app.infra.cache import RedisEvidenceCache
 from backend.app.infra.checkpoint import PostgresCheckpointRuntime
@@ -27,6 +27,7 @@ from backend.app.integrations.finmemagent_bridge import FinMemAgentBridge
 from backend.app.infra.status import infrastructure_status
 from backend.app.model_client import OpenAICompatibleClient
 from backend.app.memory.budget import estimate_tokens
+from backend.app.model_health import explain_model_health
 from backend.app.observability import TraceStore
 from backend.app.observability.telemetry import TelemetryManager
 from backend.app.retrieval.service import RetrievalService
@@ -80,6 +81,7 @@ _finmem_bridge = FinMemAgentBridge(
 _telemetry = TelemetryManager.from_settings(settings)
 _trace_store = TraceStore(Path("runtime/traces.jsonl"), telemetry=_telemetry)
 _session_store = SessionStore(Path("runtime/sessions.jsonl"))
+_progress_store = ProgressStore(Path("runtime/document-progress.jsonl"))
 _compressor = ContextCompressor()
 
 
@@ -194,7 +196,9 @@ if FastAPI is not None:
 
     @app.get("/v1/model/health")
     def model_health() -> dict[str, Any]:
-        return _model_client.health()
+        health = _model_client.health()
+        health["explanation"] = explain_model_health(health)
+        return health
 
     @app.get("/v1/infra/health")
     def infra_health() -> dict[str, Any]:
@@ -346,12 +350,18 @@ if FastAPI is not None:
             return DocumentUploadResponse(doc_id="", filename=filename, status="rejected", error="file_too_large")
         try:
             parsed = _parser.parse_bytes(content, filename=filename)
+            _progress_store.start(parsed.manifest.doc_id, total_pages=parsed.manifest.page_count)
+            _progress_store.update(parsed.manifest.doc_id, "parsing", progress=0.25, processed_pages=parsed.manifest.page_count, total_pages=parsed.manifest.page_count)
+            _progress_store.update(parsed.manifest.doc_id, "table_reconstruction", progress=0.5, chunk_count=len(parsed.chunks), table_count=len(parsed.tables))
             root = Path(settings.upload_dir)
             root.mkdir(parents=True, exist_ok=True)
             (root / f"{parsed.manifest.doc_id}{suffix}").write_bytes(content)
             _document_store.put(parsed)
             _retrieval.add_result(parsed)
+            _progress_store.update(parsed.manifest.doc_id, "indexing_lexical", progress=0.75, chunk_count=len(parsed.chunks), table_count=len(parsed.tables), index_count=len(parsed.chunks))
             _qdrant.upsert_chunks(parsed.chunks)
+            _progress_store.update(parsed.manifest.doc_id, "indexing_vector", progress=0.9, chunk_count=len(parsed.chunks), table_count=len(parsed.tables), index_count=len(parsed.chunks))
+            _progress_store.update(parsed.manifest.doc_id, "completed", progress=1.0, processed_pages=parsed.manifest.page_count, chunk_count=len(parsed.chunks), table_count=len(parsed.tables), index_count=len(parsed.chunks))
             return DocumentUploadResponse(
                 doc_id=parsed.manifest.doc_id,
                 filename=filename,
@@ -362,11 +372,27 @@ if FastAPI is not None:
                 warnings=parsed.warnings,
             )
         except Exception as exc:
+            if "parsed" in locals():
+                _progress_store.fail(parsed.manifest.doc_id, type(exc).__name__, retryable=True)
             return DocumentUploadResponse(doc_id="", filename=filename, status="failed", error=type(exc).__name__)
 
     @app.get("/v1/documents")
     def list_documents() -> dict[str, Any]:
         return {"documents": [item.model_dump(mode="json") for item in _document_store.manifests()]}
+
+    @app.get("/v1/documents/{doc_id}/progress")
+    def document_progress(doc_id: str) -> dict[str, Any]:
+        snapshot = _progress_store.get(doc_id)
+        if snapshot is None:
+            raise HTTPException(status_code=404, detail="document_progress_not_found")
+        return snapshot.to_dict()
+
+    @app.post("/v1/documents/{doc_id}/progress/retry")
+    def retry_document_progress(doc_id: str) -> dict[str, Any]:
+        try:
+            return _progress_store.retry(doc_id).to_dict()
+        except KeyError:
+            raise HTTPException(status_code=404, detail="document_progress_not_found") from None
 
     @app.get("/v1/documents/{doc_id}/evidence/{evidence_id}")
     def get_document_evidence(doc_id: str, evidence_id: str) -> dict[str, Any]:

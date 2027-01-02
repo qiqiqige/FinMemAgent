@@ -1,0 +1,6 @@
+[
+  {"name": "document_progress", "phases": ["queued", "parsing", "table_reconstruction", "indexing_lexical", "indexing_vector", "completed"]},
+  {"name": "retryable_failure", "phases": ["queued", "parsing", "failed", "queued"]},
+  {"name": "model_disabled", "state": "disabled"},
+  {"name": "model_unavailable", "state": "offline"}
+]
