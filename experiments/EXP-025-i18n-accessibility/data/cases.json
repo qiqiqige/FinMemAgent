@@ -1,0 +1,6 @@
+[
+  {"name": "default_locale", "locale": "zh-CN"},
+  {"name": "english_locale", "locale": "en-US"},
+  {"name": "drawer_keyboard", "keys": ["Escape", "Tab"]},
+  {"name": "reduced_motion", "media_query": "prefers-reduced-motion"}
+]

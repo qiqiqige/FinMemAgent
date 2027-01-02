@@ -1,0 +1,10 @@
+experiment: EXP-025
+default_locale: zh-CN
+supported_locales:
+  - zh-CN
+  - en-US
+keyboard:
+  escape_closes_drawer: true
+  focus_return: true
+  visible_focus: true
+reduced_motion: true
