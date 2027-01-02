@@ -81,3 +81,14 @@ def test_record_from_chat_keeps_only_replay_whitelist():
     assert "candidate_evidence" not in record.replay_request
 
 
+def test_long_audit_identifiers_are_not_redacted_as_credentials(tmp_path):
+    thread_id = "thread-" + ("a" * 40)
+    doc_id = "doc-" + ("b" * 40)
+    store = SessionStore(tmp_path / "sessions.jsonl")
+    store.upsert(SessionRecord(thread_id=thread_id, document_ids=[doc_id], last_query="问题"))
+    record = store.get(thread_id)
+    assert record is not None
+    assert record.thread_id == thread_id
+    assert record.document_ids == [doc_id]
+
+

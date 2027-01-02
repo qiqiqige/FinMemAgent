@@ -91,3 +91,10 @@ class AgentInvokeRequest(BaseModel):
     context: str = ""
     candidate_evidence: list[CandidateEvidence] = Field(default_factory=list)
     token_budget: int = Field(default=2000, ge=128, le=120000)
+
+
+class SessionReplayRequest(BaseModel):
+    """Controls a session replay preview or an explicit execution."""
+
+    execute: bool = False
+    include_trace: bool = True

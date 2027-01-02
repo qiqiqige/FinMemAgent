@@ -21,6 +21,10 @@ class SessionReplayError(RuntimeError):
 _SECRET_PATTERN = re.compile(
     r"(?:sk-[A-Za-z0-9_-]+|Bearer\s+[A-Za-z0-9._-]+|[A-Za-z0-9+/]{32,}={0,2})"
 )
+_IDENTIFIER_KEYS = {
+    "thread_id", "trace_id", "doc_id", "document_id", "evidence_id", "parent_id",
+    "table_id", "workspace_id", "user_id", "release_id", "git_sha", "content_hash",
+}
 _REPLAY_KEYS = {
     "query", "doc_ids", "domain", "answer_format", "options", "token_budget",
     "top_k", "use_retrieval", "stream",
@@ -33,6 +37,8 @@ def _now() -> str:
 
 def _redact(value: Any, *, key: str = "") -> Any:
     key_text = str(key).lower()
+    if key_text in _IDENTIFIER_KEYS:
+        return value
     sensitive_key = (
         key_text in {"token", "access_token", "refresh_token", "authorization"}
         or "api_key" in key_text
