@@ -1,0 +1,6 @@
+experiment: EXP-023
+locator_schema_version: "1.0"
+source_kind: table
+viewer_path: /v1/documents/{doc_id}/page/{page}
+copy_format: "{quote}（第 {page} 页，{table_id}，{evidence_id}）"
+external_calls: false

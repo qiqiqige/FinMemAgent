@@ -1,0 +1,5 @@
+[
+  {"name": "table_cell_locator", "doc_id": "doc-exp023", "page": 4, "table_id": "tbl-income", "row": 2, "column": 1},
+  {"name": "paragraph_without_cell", "doc_id": "doc-exp023", "page": 5, "table_id": null, "row": null, "column": null},
+  {"name": "cross_document_guard", "doc_id": "doc-other", "page": 4, "table_id": "tbl-income", "row": 2, "column": 1}
+]
