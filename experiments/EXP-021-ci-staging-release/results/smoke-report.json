@@ -1,0 +1,21 @@
+{
+  "ci_checks_pass_rate": 1.0,
+  "config_validation_rate": 1.0,
+  "immutable_image_rate": 1.0,
+  "health_gate_block_rate": 1.0,
+  "rollback_pointer_rate": 1.0,
+  "no_external_side_effect_rate": 1.0,
+  "secret_redaction_rate": 1.0,
+  "real_ci": false,
+  "real_registry_push": false,
+  "real_staging_deploy": false,
+  "accuracy": null,
+  "qps": null,
+  "p95_latency_ms": null,
+  "gpu_deployment": null,
+  "notes": [
+    "Synthetic release smoke only",
+    "No registry push, staging endpoint, secret manager, or remote API was contacted",
+    "Rollback assertion uses a local temporary pointer and append-only history"
+  ]
+}

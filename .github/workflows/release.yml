@@ -1,0 +1,86 @@
+name: finmem-release
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_ref:
+        description: Immutable image reference, for example ghcr.io/org/finmemagent:20270102
+        required: true
+        type: string
+      staging_deploy:
+        description: Enable the repository-specific staging hook after the health gate
+        required: true
+        default: false
+        type: boolean
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  REGISTRY: ghcr.io
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    outputs:
+      image_ref: ${{ steps.image.outputs.image_ref }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: image
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            image_ref="${{ inputs.image_ref }}"
+          else
+            image_name=$(echo "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]')
+            image_ref="${REGISTRY}/${image_name}:${GITHUB_REF_NAME}"
+          fi
+          python scripts/release_preflight.py --image-ref "$image_ref"
+          echo "image_ref=$image_ref" >> "$GITHUB_OUTPUT"
+      - name: Compile release modules
+        run: python -m compileall -q backend/app/release scripts
+
+  publish:
+    needs: preflight
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ needs.preflight.outputs.image_ref }}
+          labels: |
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+
+  staging-hook:
+    needs: [preflight, publish]
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.staging_deploy == true }}
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require explicit staging hook
+        env:
+          STAGING_API_BASE_URL: ${{ secrets.STAGING_API_BASE_URL }}
+          STAGING_MODEL_ENDPOINT: ${{ secrets.STAGING_MODEL_ENDPOINT }}
+          STAGING_HEALTH_URL: ${{ secrets.STAGING_HEALTH_URL }}
+        run: |
+          set -euo pipefail
+          test -n "$STAGING_API_BASE_URL"
+          test -n "$STAGING_MODEL_ENDPOINT"
+          test -n "$STAGING_HEALTH_URL"
+          echo "Staging hook is configured for ${{ needs.preflight.outputs.image_ref }}"
+          echo "Repository-specific deployment is intentionally not implicit"

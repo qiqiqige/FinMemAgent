@@ -1,0 +1,12 @@
+experiment: EXP-021
+environment: staging
+activation_enabled: false
+dry_run: true
+image_ref: registry.example/finmemagent:20270102
+required_secret_refs:
+  - MODEL_API_KEY
+  - PHOENIX_API_KEY
+health_checks:
+  - api
+  - model
+  - qdrant

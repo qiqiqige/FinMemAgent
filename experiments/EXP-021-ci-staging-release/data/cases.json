@@ -1,0 +1,7 @@
+[
+  {"name": "valid_manifest_and_config", "image_ref": "registry.example/finmemagent:20270102", "ci": true, "health": true},
+  {"name": "ci_failure_blocks_release", "image_ref": "registry.example/finmemagent:20270102", "ci": false, "health": true},
+  {"name": "latest_tag_rejected", "image_ref": "registry.example/finmemagent:latest", "ci": true, "health": true},
+  {"name": "health_failure_blocks_release", "image_ref": "registry.example/finmemagent:20270102", "ci": true, "health": false},
+  {"name": "dry_run_rollback_has_no_side_effect", "image_ref": "registry.example/finmemagent:20270102", "ci": true, "health": true}
+]

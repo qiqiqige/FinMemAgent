@@ -52,7 +52,7 @@
 - [x] PostgreSQL migration、备份、恢复和数据删除策略（EXP-018：migration planner、backup/restore preflight、tombstone、retention、legal hold 和 workspace isolation 已实现）
 - [x] Qdrant/Redis/PostgreSQL 生产连接池和故障注入测试（EXP-019：bounded pool、租约、health、fail mode、FaultInjector 和 redaction 已实现）
 - [x] Phoenix/Langfuse 生产认证、采样和告警（EXP-020：生产配置、secret ref、redaction、tail sampling、bounded queue、error buffer 和 alert dedup 已实现）
-- [ ] CI、镜像发布、staging、远程 API 配置和回滚脚本（设计：docs/ci_staging_release_design.md，实现进行中）
+- [x] CI、镜像发布、staging、远程 API 配置和回滚脚本（EXP-021：发布契约、不可变镜像校验、staging 配置脱敏、健康门、GHCR workflow、dry-run pointer rollback 已实现）
 
 ## P2 体验和交付
 
