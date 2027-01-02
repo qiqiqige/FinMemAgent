@@ -1,0 +1,9 @@
+experiment: EXP-022
+storage: jsonl
+path: runtime/sessions.jsonl
+replay_default: dry_run
+export_formats:
+  - json
+  - markdown
+workspace_isolation: true
+frontend_contract: frontend/index.html

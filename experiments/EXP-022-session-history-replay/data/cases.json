@@ -1,0 +1,5 @@
+[
+  {"name": "completed_session", "status": "completed", "workspace_id": "ws-a"},
+  {"name": "failed_session", "status": "failed", "workspace_id": "ws-a"},
+  {"name": "other_workspace", "status": "completed", "workspace_id": "ws-b"}
+]

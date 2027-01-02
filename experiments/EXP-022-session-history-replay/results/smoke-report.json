@@ -1,0 +1,20 @@
+{
+  "session_persist_rate": 1.0,
+  "history_search_hit_rate": 1.0,
+  "export_schema_valid_rate": 1.0,
+  "failed_replay_dry_run_rate": 1.0,
+  "secret_redaction_rate": 1.0,
+  "cross_workspace_leak_rate": 0.0,
+  "frontend_history_contract_rate": 1.0,
+  "real_model_call": false,
+  "real_remote_api": false,
+  "accuracy": null,
+  "qps": null,
+  "p95_latency_ms": null,
+  "gpu_deployment": null,
+  "notes": [
+    "Synthetic local session store smoke only",
+    "No model, remote API, workspace identity provider, or browser automation was used",
+    "Replay output is a dry-run payload and never executes chat"
+  ]
+}
