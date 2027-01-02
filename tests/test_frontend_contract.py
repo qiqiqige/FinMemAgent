@@ -129,3 +129,18 @@ def test_frontend_exposes_history_export_and_failure_replay_actions() -> None:
     assert "/replay" in app
     assert "execute: false" in app
     assert "准备回放" in app
+
+
+def test_frontend_exposes_locator_copy_page_jump_and_table_highlight() -> None:
+    app = _read(APP)
+    css = _read(STYLES)
+
+    assert "safeEvidenceLocator" in app
+    assert "copyCitation" in app
+    assert "jumpToEvidencePage" in app
+    assert "URLSearchParams" in app
+    assert "data-evidence-cell" in app
+    assert "aria-current" in app
+    assert "evidence-cell-highlight" in css
+    assert "复制引用" in app
+    assert "打开第" in app

@@ -433,22 +433,144 @@ function renderAudit(response) {
   }
 }
 
+function safeEvidenceLocator(citation = {}, evidence = {}) {
+  const metadata = evidence.metadata || {};
+  const pageValue = citation.page ?? evidence.page;
+  const rowValue = citation.row ?? metadata.row ?? metadata.cell_row;
+  const columnValue = citation.column ?? metadata.column ?? metadata.cell_column;
+  const page = Number.isInteger(Number(pageValue)) && Number(pageValue) > 0 ? Number(pageValue) : null;
+  const row = Number.isInteger(Number(rowValue)) && Number(rowValue) >= 0 ? Number(rowValue) : null;
+  const column = Number.isInteger(Number(columnValue)) && Number(columnValue) >= 0 ? Number(columnValue) : null;
+  return {
+    evidence_id: String(citation.evidence_id || evidence.evidence_id || ''),
+    doc_id: String(citation.doc_id || evidence.doc_id || ''),
+    page,
+    table_id: String(citation.table_id || evidence.table_id || ''),
+    row,
+    column,
+    bbox: citation.bbox || metadata.bbox || null,
+    quote: String(citation.quote || evidence.text || ''),
+    source_kind: citation.table_id || evidence.table_id ? 'table' : 'paragraph',
+  };
+}
+
+function citationText(locator) {
+  const location = [
+    locator.doc_id ? `文档 ${locator.doc_id}` : '',
+    locator.page ? `第 ${locator.page} 页` : '',
+    locator.table_id ? `表格 ${locator.table_id}` : '',
+    locator.row !== null && locator.column !== null ? `单元格 ${locator.row + 1},${locator.column + 1}` : '',
+  ].filter(Boolean).join(' · ');
+  return `稽言引用${location ? `（${location}）` : ''}\n${locator.quote || '没有返回原文摘录'}\nevidence_id: ${locator.evidence_id || 'unknown'}`;
+}
+
+async function copyCitation(locator) {
+  const text = citationText(locator);
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      throw new Error('clipboard_unavailable');
+    }
+    showToast('引用已复制');
+  } catch (error) {
+    const fallback = document.createElement('textarea');
+    fallback.value = text;
+    fallback.setAttribute('readonly', '');
+    fallback.className = 'citation-copy-fallback';
+    document.body.appendChild(fallback);
+    fallback.select();
+    const copied = document.execCommand?.('copy');
+    fallback.remove();
+    showToast(copied ? '引用已复制' : '请手动复制引用内容');
+  }
+}
+
+function jumpToEvidencePage(locator) {
+  if (!locator.doc_id || !locator.page) {
+    showToast('该证据没有可用页码');
+    return;
+  }
+  const params = new URLSearchParams({ doc_id: locator.doc_id, page: String(locator.page) });
+  if (locator.evidence_id) params.set('evidence_id', locator.evidence_id);
+  const target = `${API}/v1/documents/${encodeURIComponent(locator.doc_id)}/evidence/${encodeURIComponent(locator.evidence_id || 'page')}?${params.toString()}`;
+  window.open(target, '_blank', 'noopener,noreferrer');
+  showToast(`已打开第 ${locator.page} 页定位`);
+}
+
+function tableRowsFromEvidence(evidence = {}) {
+  const metadata = evidence.metadata || {};
+  const table = metadata.table || metadata.table_block || evidence.table || {};
+  if (Array.isArray(table.cells) && table.cells.length) {
+    const cells = table.cells;
+    const maxRow = Math.max(...cells.map((cell) => Number(cell.row) || 0));
+    const maxColumn = Math.max(...cells.map((cell) => Number(cell.column) || 0));
+    const rows = Array.from({ length: maxRow + 1 }, () => Array.from({ length: maxColumn + 1 }, () => ''));
+    cells.forEach((cell) => {
+      const row = Number(cell.row);
+      const column = Number(cell.column);
+      if (row >= 0 && column >= 0 && row <= maxRow && column <= maxColumn) rows[row][column] = String(cell.value || '');
+    });
+    return rows;
+  }
+  if (Array.isArray(table.rows) && table.rows.length) return table.rows.map((row) => row.map((value) => String(value || '')));
+  if (Array.isArray(metadata.headers) && metadata.headers.length) return [metadata.headers.map((value) => String(value || ''))];
+  return [];
+}
+
+function renderEvidenceTable(parent, evidence, locator) {
+  const rows = tableRowsFromEvidence(evidence);
+  if (!rows.length) return;
+  const table = document.createElement('table');
+  table.className = 'evidence-table';
+  table.setAttribute('aria-label', locator.table_id ? `表格 ${locator.table_id}` : '表格证据');
+  rows.forEach((row, rowIndex) => {
+    const tr = document.createElement('tr');
+    row.forEach((value, columnIndex) => {
+      const cell = document.createElement(rowIndex === 0 ? 'th' : 'td');
+      cell.textContent = value;
+      cell.setAttribute('data-evidence-cell', `${locator.evidence_id}:${rowIndex}:${columnIndex}`);
+      if (locator.row === rowIndex && locator.column === columnIndex) {
+        cell.classList.add('evidence-cell-highlight');
+        cell.setAttribute('aria-current', 'true');
+      }
+      tr.appendChild(cell);
+    });
+    table.appendChild(tr);
+  });
+  parent.appendChild(table);
+}
+
+function renderEvidenceActions(parent, locator) {
+  const actions = document.createElement('div');
+  actions.className = 'evidence-actions';
+  actions.append(
+    button('复制引用', 'inline-action', () => copyCitation(locator)),
+    button(locator.page ? `打开第 ${locator.page} 页` : '页码不可用', 'inline-action', () => jumpToEvidencePage(locator)),
+  );
+  parent.appendChild(actions);
+}
+
 function openEvidence(citation, response, index = 0) {
   if (!evidenceContent) return;
   clearNode(evidenceContent);
+  const evidence = response?.evidence?.find((item) => item.evidence_id === citation.evidence_id) || {};
+  const locator = safeEvidenceLocator(citation, evidence);
   const heading = document.createElement('h3');
   heading.textContent = `证据 [${index + 1}]`;
   evidenceContent.appendChild(heading);
-  addLabeledValue(evidenceContent, '文档', citation.doc_id || '未知文档');
-  addLabeledValue(evidenceContent, '页码', citation.page ? `第 ${citation.page} 页` : '未提供');
-  addLabeledValue(evidenceContent, '表格', citation.table_id || '段落证据');
-  addLabeledValue(evidenceContent, '支持度', `${Math.round((citation.support_score || 0) * 100)}%`);
+  addLabeledValue(evidenceContent, '文档', locator.doc_id || '未知文档');
+  addLabeledValue(evidenceContent, '页码', locator.page ? `第 ${locator.page} 页` : '未提供');
+  addLabeledValue(evidenceContent, '表格', locator.table_id || '段落证据');
+  addLabeledValue(evidenceContent, '支持度', `${Math.round((citation.support_score || evidence.support_score || 0) * 100)}%`);
+  if (evidence.parent_id) addLabeledValue(evidenceContent, '父块', evidence.parent_id);
+  if (evidence.metadata?.headers?.length) addLabeledValue(evidenceContent, '表头', evidence.metadata.headers.join(' · '));
+  renderEvidenceActions(evidenceContent, locator);
+  renderEvidenceTable(evidenceContent, evidence, locator);
   const quote = document.createElement('blockquote');
-  quote.textContent = citation.quote || '没有返回原文摘录';
+  quote.className = 'evidence-quote';
+  quote.textContent = locator.quote || '没有返回原文摘录';
   evidenceContent.appendChild(quote);
-  const evidence = response?.evidence?.find((item) => item.evidence_id === citation.evidence_id);
-  if (evidence?.parent_id) addLabeledValue(evidenceContent, '父块', evidence.parent_id);
-  if (evidence?.metadata?.headers?.length) addLabeledValue(evidenceContent, '表头', evidence.metadata.headers.join(' · '));
   openDrawer(evidenceDrawer);
 }
 
